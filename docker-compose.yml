@@ -1,0 +1,15 @@
+services:
+  prestalab-web:
+    build: .
+    image: prestalab-web:1.0.0
+    container_name: prestalab-web
+    ports:
+      - "8080:80"        # Abre http://localhost:8080
+    restart: unless-stopped
+    read_only: true      # El contenedor no puede modificar sus propios archivos
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

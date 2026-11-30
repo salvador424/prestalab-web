@@ -115,10 +115,23 @@
   .log-item.ok{border-color:var(--pl-green)}.log-item.err{border-color:var(--pl-red)}
   .log-item:hover{background:#f8fafc}
 
-  /* ---------- QR, comprobante, toasts ---------- */
-  .qr-box{background:#fff;padding:8px;border-radius:.6rem;border:1px solid var(--pl-border);line-height:0}
-  .qr-box img,.qr-box canvas{max-width:100%;height:auto}
-  .qr-fallback{font-family:monospace;font-weight:700;padding:1rem;border:2px dashed #94a3b8;line-height:1.3}
+  /* ---------- Código de barras, buscador, comprobante, toasts ---------- */
+  .code-box{background:#fff;padding:8px;border-radius:.6rem;border:1px solid var(--pl-border);line-height:0;max-width:100%}
+  .code-box img,.code-box svg,.code-box canvas{max-width:100%;height:auto}
+  .code-fallback{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.3rem;letter-spacing:.08em;padding:.8rem 1rem;border:2px dashed #94a3b8;line-height:1.3;color:var(--pl-navy)}
+  .folio-big{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.35rem;letter-spacing:.04em;color:var(--pl-navy)}
+  .ac-wrap{position:relative}
+  .ac-list{position:absolute;z-index:1060;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--pl-border);border-radius:.75rem;box-shadow:0 12px 28px rgba(16,24,40,.16);max-height:340px;overflow:auto;padding:.3rem}
+  .ac-item{display:flex;gap:.7rem;align-items:center;padding:.5rem .6rem;border-radius:.55rem;cursor:pointer}
+  .ac-item:hover,.ac-item.active{background:#eaf1fb}
+  .ac-item.disabled{opacity:.55}
+  .ac-item mark{padding:0 .1rem;background:#fde68a;border-radius:.2rem}
+  .ac-empty{padding:.7rem;color:#64748b;font-size:.85rem}
+  .eq-card{cursor:pointer;border:2px solid transparent!important;transition:.15s;height:100%}
+  .eq-card:hover,.eq-card:focus-visible{border-color:var(--pl-green)!important;transform:translateY(-2px);outline:none}
+  .eq-card.disabled{cursor:not-allowed;opacity:.55;transform:none}
+  .eq-card.disabled:hover{border-color:transparent!important}
+  kbd.k{background:#eef2f7;color:#334155;border:1px solid #cbd5e1;border-bottom-width:2px;font-size:.7rem;padding:.05rem .35rem}
   .comprobante dt{color:#64748b;font-weight:500}
   .toast-container{z-index:1200;margin-top:56px}
   .toast{border-radius:.8rem;overflow:hidden}
@@ -126,8 +139,6 @@
   .toast.toast-danger{border-left:5px solid var(--pl-red)!important}
   .toast.toast-warning{border-left:5px solid var(--pl-amber)!important}
   .toast.toast-info{border-left:5px solid var(--pl-navy-3)!important}
-  .qr-reader{width:100%;min-height:260px;background:#0f172a;border-radius:.8rem;overflow:hidden}
-  .qr-reader video{object-fit:cover}
   .empty-state{padding:2.5rem 1rem;text-align:center;color:#94a3b8}
   .empty-state i{font-size:2.4rem;display:block;margin-bottom:.4rem}
 
@@ -145,7 +156,7 @@
 <a class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-white z-3" href="#view">Saltar al contenido</a>
 
 <div id="cdnWarning" class="alert alert-danger m-0 rounded-0 d-none" role="alert">
-  <strong>No se cargaron las librerías por CDN.</strong> PrestaLab Web usa Bootstrap, Chart.js, jsPDF y librerías de QR desde internet. Conéctate a internet y recarga la página.
+  <strong>No se cargaron las librerías por CDN.</strong> PrestaLab Web usa Bootstrap, Chart.js, jsPDF y JsBarcode desde internet. Conéctate a internet y recarga la página.
 </div>
 
 <!-- =====================================================================
@@ -155,14 +166,14 @@
   <div class="row g-0 min-vh-100">
     <div class="col-lg-5 login-brand d-flex flex-column justify-content-between p-4 p-lg-5">
       <header class="d-flex align-items-center gap-2">
-        <span class="brand-logo"><i class="bi bi-qr-code-scan"></i></span>
+        <span class="brand-logo"><i class="bi bi-upc-scan"></i></span>
         <span class="fs-4 fw-bold">PrestaLab</span>
         <span class="badge bg-light text-dark ms-2">Web</span>
       </header>
       <div class="my-4 my-lg-0">
         <h1 class="display-6 fw-bold mb-3">Control de préstamos y devoluciones de equipo</h1>
         <p class="opacity-75 mb-4">Complemento web de la app móvil para los laboratorios de la División de Tecnologías de la Información y Comunicación de la UTTEC.</p>
-        <div class="feature"><i class="bi bi-qr-code"></i><div><strong>Código QR por equipo</strong><div class="small opacity-75">Escanea y elimina errores de captura.</div></div></div>
+        <div class="feature"><i class="bi bi-upc"></i><div><strong>Código único por equipo</strong><div class="small opacity-75">Búsqueda con autocompletado, selector visual o lector de código de barras USB.</div></div></div>
         <div class="feature"><i class="bi bi-camera"></i><div><strong>Evidencia fotográfica</strong><div class="small opacity-75">Foto de salida y de llegada para deslindar responsabilidades.</div></div></div>
         <div class="feature"><i class="bi bi-geo-alt"></i><div><strong>Ubicación GPS y lugar de uso</strong><div class="small opacity-75">Cada movimiento queda ligado a una persona, fecha y lugar.</div></div></div>
         <div class="feature"><i class="bi bi-shield-lock"></i><div><strong>Roles con PIN</strong><div class="small opacity-75">Administrador, Laboratorista y Consulta.</div></div></div>
@@ -232,7 +243,7 @@
   <header class="topbar d-flex align-items-center px-2 px-md-3 gap-2">
     <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Abrir menú"><i class="bi bi-list fs-5"></i></button>
     <a href="#/tablero" class="d-flex align-items-center gap-2 text-decoration-none">
-      <span class="brand-logo"><i class="bi bi-qr-code-scan"></i></span>
+      <span class="brand-logo"><i class="bi bi-upc-scan"></i></span>
       <span class="fw-bold text-navy d-none d-sm-inline fs-5">PrestaLab</span>
     </a>
     <div class="vr mx-2 d-none d-md-block"></div>
@@ -266,7 +277,7 @@
     <nav id="sidebar" class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" aria-label="Menú principal">
       <div class="sidebar-inner d-flex flex-column w-100">
         <div class="offcanvas-header d-lg-none text-white">
-          <span class="fw-bold"><i class="bi bi-qr-code-scan me-2"></i>PrestaLab</span>
+          <span class="fw-bold"><i class="bi bi-upc-scan me-2"></i>PrestaLab</span>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Cerrar"></button>
         </div>
         <div id="navMenu" class="nav-side p-2 flex-grow-1"></div>
@@ -286,7 +297,7 @@
   </div>
 </div>
 
-<!-- Área exclusiva para impresión (comprobantes, etiquetas QR, reportes) -->
+<!-- Área exclusiva para impresión (comprobantes, etiquetas con código de barras, reportes) -->
 <div id="printArea" aria-hidden="true"></div>
 
 <!-- Modal genérico -->
@@ -336,26 +347,19 @@
   </div>
 </div>
 
-<!-- Modal de escáner QR (equivalente web de mobile_scanner) -->
-<div class="modal fade" id="scanModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="scanTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+<!-- Modal "Identificar equipo": buscador + selector visual por tarjetas (reemplaza al escáner QR) -->
+<div class="modal fade" id="pickModal" tabindex="-1" aria-labelledby="pickTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4">
-      <div class="modal-header"><h5 class="modal-title" id="scanTitle"><i class="bi bi-qr-code-scan me-2"></i>Escanear código QR</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-header"><h5 class="modal-title" id="pickTitle"><i class="bi bi-grid-3x3-gap me-2"></i><span id="pickTitleTxt">Identificar equipo</span></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
       <div class="modal-body">
-        <div id="qrReader" class="qr-reader"></div>
-        <div id="scanMsg" class="alert alert-warning small mt-2 mb-0 d-none"></div>
-        <form id="scanManual" class="mt-3" novalidate>
-          <label for="scanInput" class="form-label small text-muted">¿Sin cámara? Escribe o elige el código del equipo</label>
-          <div class="input-group">
-            <input class="form-control text-uppercase" id="scanInput" list="scanCodes" placeholder="Ej. PRY-014" required minlength="3" maxlength="30" autocomplete="off">
-            <button class="btn btn-primary" type="submit">Usar código</button>
-          </div>
-          <datalist id="scanCodes"></datalist>
-        </form>
-      </div>
-      <div class="modal-footer">
-        <label class="btn btn-outline-secondary me-auto mb-0"><i class="bi bi-image me-1"></i>Leer QR de imagen<input type="file" accept="image/*" id="scanFile" hidden></label>
-        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6"><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><label class="visually-hidden" for="pickQ">Buscar equipo</label><input id="pickQ" type="search" class="form-control" placeholder="Código, nombre, marca o serie (o usa el lector USB)" autocomplete="off"></div></div>
+          <div class="col-6 col-md-3"><label class="visually-hidden" for="pickCat">Categoría</label><select id="pickCat" class="form-select"></select></div>
+          <div class="col-6 col-md-3"><label class="visually-hidden" for="pickLab">Laboratorio</label><select id="pickLab" class="form-select"></select></div>
+        </div>
+        <div id="pickHint" class="small text-muted mb-2"></div>
+        <div id="pickGrid" class="row g-2"></div>
       </div>
     </div>
   </div>
@@ -366,13 +370,13 @@
 <!-- =====================================================================
      LIBRERÍAS JS POR CDN
      - Bootstrap 5 (componentes)      - Chart.js (gráficas = fl_chart)
-     - qrcodejs (generar QR = qr_flutter)   - html5-qrcode (leer QR = mobile_scanner)
+     - JsBarcode (código de barras CODE128 para etiquetas y folios; reemplaza a qr_flutter)
+     - El lector de código de barras USB funciona como teclado: no requiere librería
      - jsPDF + AutoTable (PDF = pdf/printing)
      ===================================================================== -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -397,7 +401,7 @@ const CONFIG = {
   LATENCY_MS: [120, 420],                                // latencia simulada de red
   STORAGE_KEY: 'prestalab_db',
   SESSION_KEY: 'prestalab_session',
-  SCHEMA_VERSION: 3,                                     // migraciones versionadas
+  SCHEMA_VERSION: 4,                                     // migraciones versionadas
   INACTIVITY_MIN: 5,                                     // bloqueo por inactividad
   ALERT_POLL_MS: 60000,                                  // revisión de vencimientos (aviso local)
   POR_VENCER_MIN: 30,
@@ -405,6 +409,7 @@ const CONFIG = {
   MAX_INTENTOS_PIN: 5,
   BLOQUEO_PIN_SEG: 30,
   MAX_FOTO_BYTES: 1600000,
+  // Respaldo si la estación no tiene coordenadas configuradas (equipo de escritorio sin GPS)
   UBICACION_REFERENCIA: { lat: 19.7149, lng: -98.9731, nombre: 'UTTEC · DTIC (referencia)' }
 };
 
@@ -437,7 +442,15 @@ function fmtH(iso) { if (!iso) return '—'; return new Date(iso).toLocaleTimeSt
 function fmtDur(min) { min = Math.abs(Math.round(min)); if (min < 60) return `${min} min`; if (min < 1440) return `${Math.floor(min / 60)} h ${min % 60} min`; return `${Math.floor(min / 1440)} d ${Math.floor((min % 1440) / 60)} h`; }
 function fmtRel(iso) { const diff = (new Date(iso) - Date.now()) / 60000; return diff >= 0 ? `en ${fmtDur(diff)}` : `hace ${fmtDur(diff)}`; }
 function fmtKB(bytes) { return bytes > 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : Math.round(bytes / 1024) + ' KB'; }
-function coordsText(g) { if (!g || g.lat == null) return 'Sin ubicación'; return `${Number(g.lat).toFixed(6)}, ${Number(g.lng).toFixed(6)}${g.precision ? ` (±${g.precision} m)` : ''}${g.simulada ? ' · referencia simulada' : ''}`; }
+/** Texto de ubicación. origen: 'estacion' (coordenadas fijas del laboratorio donde está la PC) | 'gps' (navegador) | 'referencia'. */
+function coordsText(g) {
+  if (!g || g.lat == null) return 'Sin ubicación';
+  const o = g.origen || 'estacion';
+  const base = `${Number(g.lat).toFixed(6)}, ${Number(g.lng).toFixed(6)}`;
+  if (o === 'gps') return `${base}${g.precision ? ` (±${g.precision} m)` : ''} · GPS del navegador`;
+  if (o === 'referencia') return `${base} · ubicación de referencia`;
+  return `${base} · ubicación fija de la estación${g.lugar ? ' (' + g.lugar + ')' : ''}`;
+}
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /** SHA-256 en JavaScript puro (equivale al paquete crypto de Flutter). Funciona también en file://. */
@@ -510,7 +523,7 @@ const ACCIONES_BITACORA = {
   USUARIO_ALTA: 'Alta de usuario', USUARIO_EDICION: 'Edición de usuario', USUARIO_PIN: 'Cambio de PIN', USUARIO_BAJA: 'Baja de usuario',
   CATALOGO_ALTA: 'Alta en catálogo', CATALOGO_EDICION: 'Edición de catálogo', CATALOGO_BAJA: 'Baja en catálogo',
   RESPALDO_EXPORTADO: 'Respaldo exportado', RESPALDO_RESTAURADO: 'Respaldo restaurado', DATOS_REINICIADOS: 'Datos reiniciados',
-  REPORTE_PDF: 'Reporte exportado', COMPROBANTE_PDF: 'Comprobante exportado', ETIQUETA_QR: 'Etiqueta QR generada'
+  REPORTE_PDF: 'Reporte exportado', COMPROBANTE_PDF: 'Comprobante exportado', ETIQUETA: 'Etiqueta impresa', CONFIG_ESTACION: 'Configuración de estación'
 };
 
 /* ============================== 4. DATOS DE PRUEBA (mock data JSON) ============================== */
@@ -532,9 +545,9 @@ const Seed = {
       mkUser(5, 'Eduardo Vargas Cid', 'laboratorista', '9999', false)
     ];
     const laboratorios = [
-      { id: 1, nombre: 'Laboratorio de Cómputo 1', edificio: 'Edificio D', activo: true },
-      { id: 2, nombre: 'Laboratorio de Redes y Telecomunicaciones', edificio: 'Edificio D', activo: true },
-      { id: 3, nombre: 'Laboratorio de Cómputo 2', edificio: 'Edificio F', activo: true }
+      { id: 1, nombre: 'Laboratorio de Cómputo 1', edificio: 'Edificio D', lat: 19.715112, lng: -98.972934, activo: true },
+      { id: 2, nombre: 'Laboratorio de Redes y Telecomunicaciones', edificio: 'Edificio D', lat: 19.714903, lng: -98.973102, activo: true },
+      { id: 3, nombre: 'Laboratorio de Cómputo 2', edificio: 'Edificio F', lat: 19.715804, lng: -98.971896, activo: true }
     ];
     const categorias = [
       { id: 1, nombre: 'Proyectores', prefijo: 'PRY', activo: true }, { id: 2, nombre: 'Laptops', prefijo: 'LAP', activo: true },
@@ -577,8 +590,9 @@ const Seed = {
       { id: 7, clave: '2423IDS033', nombre: 'Ximena Castillo León', tipo: 'alumno', grupo: '9IDS2', telefono: '5578901234', activo: true },
       { id: 8, clave: 'EMP-1210', nombre: 'Dra. Sofía Navarro Ríos', tipo: 'docente', grupo: 'Academia de Datos', telefono: '5589012345', activo: true }
     ];
-    const ref = CONFIG.UBICACION_REFERENCIA;
-    const geo = () => ({ lat: +(ref.lat + (rnd() - .5) * .002).toFixed(6), lng: +(ref.lng + (rnd() - .5) * .002).toFixed(6), precision: 8 + Math.floor(rnd() * 20) });
+    // La PC de préstamos está en el Laboratorio de Redes (estación): cada movimiento guarda sus coordenadas fijas
+    const est = laboratorios[1];
+    const geo = () => ({ lat: est.lat, lng: est.lng, precision: null });
     const borradores = [];
     // Historial de las últimas 6 semanas (préstamos ya cerrados)
     const histEquipos = [1, 4, 6, 8, 9, 10, 12, 13, 14, 15, 16, 2, 5, 7, 1, 4, 13];
@@ -608,7 +622,7 @@ const Seed = {
       const gs = geo(), gl = b.fecha_devolucion ? geo() : null;
       const rs = `fotos/${f}_salida.jpg`; archivos[rs] = fotoDemo(eq.codigo_qr, 'Foto de salida', '#1e4a85');
       let rl = null; if (b.fecha_devolucion) { rl = `fotos/${f}_llegada.jpg`; archivos[rl] = fotoDemo(eq.codigo_qr, b.estado_llegada === 'danado' ? 'Llegada con daño' : 'Foto de llegada', b.estado_llegada === 'danado' ? '#b91c1c' : '#0e8a57'); }
-      prestamos.push({ id: i + 1, folio: f, equipo_id: b.equipo_id, solicitante_id: b.solicitante_id, usuario_salida_id: b.usuario_salida_id, usuario_devolucion_id: b.usuario_devolucion_id, fecha_salida: b.fecha_salida, fecha_limite: b.fecha_limite, fecha_devolucion: b.fecha_devolucion, foto_salida_ruta: rs, foto_llegada_ruta: rl, lat_salida: gs.lat, lng_salida: gs.lng, precision_salida: gs.precision, ubicacion_simulada_salida: false, lat_llegada: gl ? gl.lat : null, lng_llegada: gl ? gl.lng : null, precision_llegada: gl ? gl.precision : null, ubicacion_simulada_llegada: false, lugar_uso_id: b.lugar_uso_id, estado_salida: 'bueno', estado_llegada: b.estado_llegada, observaciones_salida: '', observaciones: b.observaciones, estatus: b.estatus });
+      prestamos.push({ id: i + 1, folio: f, equipo_id: b.equipo_id, solicitante_id: b.solicitante_id, usuario_salida_id: b.usuario_salida_id, usuario_devolucion_id: b.usuario_devolucion_id, fecha_salida: b.fecha_salida, fecha_limite: b.fecha_limite, fecha_devolucion: b.fecha_devolucion, foto_salida_ruta: rs, foto_llegada_ruta: rl, lat_salida: gs.lat, lng_salida: gs.lng, precision_salida: gs.precision, ubicacion_origen_salida: 'estacion', lat_llegada: gl ? gl.lat : null, lng_llegada: gl ? gl.lng : null, precision_llegada: gl ? gl.precision : null, ubicacion_origen_llegada: gl ? 'estacion' : null, lugar_uso_id: b.lugar_uso_id, estado_salida: 'bueno', estado_llegada: b.estado_llegada, observaciones_salida: '', observaciones: b.observaciones, estatus: b.estatus });
       pushBit(b.fecha_salida, b.usuario_salida_id, 'PRESTAMO', `Folio ${f}: ${eq.codigo_qr} a ${so.clave} (${so.nombre})`);
       if (b.fecha_devolucion) pushBit(b.fecha_devolucion, b.usuario_devolucion_id, 'DEVOLUCION', `Folio ${f}: ${eq.codigo_qr} ${b.estatus === 'devuelto_tarde' ? 'devuelto tarde' : 'devuelto en tiempo'} · estado ${b.estado_llegada === 'danado' ? 'con daño' : 'bueno'}`);
       if (b.estatus === 'vencido') pushBit(b.fecha_limite, null, 'PRESTAMO_VENCIDO', `Folio ${f} superó su hora límite`);
@@ -618,7 +632,7 @@ const Seed = {
     pushBit(iso(now - 2 * H), 4, 'LOGIN_FALLIDO', 'Intento fallido de Dra. Patricia Gómez Islas');
     bitacora.sort((a, b) => new Date(a.fecha_hora) - new Date(b.fecha_hora)).forEach((b, i) => b.id = i + 1);
     usuarios[1].ultimo_acceso = iso(now - 6 * H); usuarios[2].ultimo_acceso = iso(now - D); usuarios[0].ultimo_acceso = iso(now - 2 * D);
-    return { version: CONFIG.SCHEMA_VERSION, creado: iso(now), contadores: { folio }, usuarios, solicitantes, laboratorios, categorias, lugares, equipos, prestamos, bitacora, archivos, sesion_activa: null };
+    return { version: CONFIG.SCHEMA_VERSION, creado: iso(now), contadores: { folio }, config: { estacion_laboratorio_id: 2 }, usuarios, solicitantes, laboratorios, categorias, lugares, equipos, prestamos, bitacora, archivos, sesion_activa: null };
   }
 };
 
@@ -718,7 +732,10 @@ function persist() { try { DB.save(); } catch (e) { DB.reload(); throw new HttpE
 function reqStr(v, msg, min = 1, max = 200) { const s = String(v ?? '').trim(); if (s.length < min) throw new HttpError(422, msg); if (s.length > max) throw new HttpError(422, `${msg} (máximo ${max} caracteres)`); return s; }
 function optStr(v, max = 200) { return String(v ?? '').trim().slice(0, max); }
 function isFotoUpload(d) { return typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(d); }
-function validaGeo(lat, lng) { const a = Number(lat), b = Number(lng); if (lat === null || lat === undefined || lat === '' || !isFinite(a) || !isFinite(b) || Math.abs(a) > 90 || Math.abs(b) > 180) throw new HttpError(422, 'La ubicación GPS es obligatoria y debe ser válida.'); return [a, b]; }
+function validaGeo(lat, lng) { const a = Number(lat), b = Number(lng); if (lat === null || lat === undefined || lat === '' || !isFinite(a) || !isFinite(b) || Math.abs(a) > 90 || Math.abs(b) > 180) throw new HttpError(422, 'La ubicación es obligatoria y debe ser válida (estación del laboratorio o GPS).'); return [a, b]; }
+const ORIGENES = ['estacion', 'gps', 'referencia'];
+function origenUbic(o) { return ORIGENES.includes(o) ? o : 'estacion'; }
+function estacionActual() { const id = DB.data.config && DB.data.config.estacion_laboratorio_id; const l = id ? DB.find('laboratorios', id) : null; return l && l.activo ? l : null; }
 const catName = id => (DB.find('categorias', id) || {}).nombre || '—';
 const labName = id => (DB.find('laboratorios', id) || {}).nombre || '—';
 function sinPin(u) { const { pin_hash, salt, ...rest } = u; return rest; }
@@ -822,9 +839,29 @@ B.on('GET', '/equipos', R.ANY, { mod: '02 Inventario', desc: 'Lista y busca equi
   if (query.q) list = list.filter(e => matchQ(query.q, e.codigo_qr, e.nombre, e.marca, e.modelo, e.num_serie));
   return list.map(enrichE).sort((a, b) => a.codigo_qr.localeCompare(b.codigo_qr));
 });
-B.on('GET', '/equipos/qr/:codigo', R.ANY, { mod: '04/05 Escáner QR', desc: 'Resuelve el contenido de un QR a un equipo e incluye su préstamo activo.' }, ({ params }) => {
+/** Búsqueda con ranking para el autocompletado y el lector USB: código exacto > empieza con > contiene. */
+B.on('GET', '/equipos/buscar', R.ANY, { mod: '04/05 Identificar equipo', desc: 'Autocompletado: q (código, nombre, marca, modelo o serie), estado (lista separada por comas), limit.' }, ({ query }) => {
+  const q = String(query.q || '').trim(); if (!q) return [];
+  const qc = normCode(q).replace(/-/g, ''), qt = normTxt(q);
+  const estados = query.estado ? query.estado.split(',').filter(Boolean) : null;
+  const out = [];
+  DB.data.equipos.forEach(e => {
+    if (e.estado === 'baja' && !(estados && estados.includes('baja'))) return;
+    const code = e.codigo_qr.replace(/-/g, ''); const nom = normTxt(e.nombre);
+    let score = null;
+    if (code === qc) score = 0;
+    else if (code.startsWith(qc)) score = 1;
+    else if (nom.startsWith(qt) || nom.split(' ').some(w => w.startsWith(qt))) score = 2;
+    else if (code.includes(qc) || matchQ(q, e.nombre, e.marca, e.modelo, e.num_serie, catName(e.categoria_id))) score = 3;
+    if (score === null) return;
+    out.push({ ...enrichE(e), score, seleccionable: !estados || estados.includes(e.estado) });
+  });
+  out.sort((x, y) => (y.seleccionable - x.seleccionable) || (x.score - y.score) || x.codigo_qr.localeCompare(y.codigo_qr));
+  return out.slice(0, Math.min(Number(query.limit) || 8, 30));
+});
+B.on('GET', '/equipos/codigo/:codigo', R.ANY, { mod: '04/05 Identificar equipo', desc: 'Resuelve un código de equipo (tecleado, elegido o leído con lector USB) e incluye su préstamo activo.' }, ({ params }) => {
   const c = normCode(params.codigo);
-  const e = DB.data.equipos.find(x => x.codigo_qr === c);
+  const e = DB.data.equipos.find(x => x.codigo_qr === c) || DB.data.equipos.find(x => x.codigo_qr.replace(/-/g, '') === c.replace(/-/g, ''));
   if (!e) throw new HttpError(404, `No existe un equipo con el código "${c}".`);
   const pa = Rules.prestamoActivoDe(e.id);
   return { ...enrichE(e), prestamo_activo: pa ? enrichP(pa) : null };
@@ -837,9 +874,9 @@ B.on('GET', '/equipos/:id/historial', R.ANY, { mod: '06 Tablero', desc: 'Histori
   return { equipo: enrichE(e), prestamos: DB.data.prestamos.filter(p => p.equipo_id === e.id).sort((a, b) => new Date(b.fecha_salida) - new Date(a.fecha_salida)).map(p => enrichP(p)) };
 });
 function validaEquipo(body, actual) {
-  const codigo = normCode(reqStr(body.codigo_qr, 'El código QR es obligatorio', 3, 20));
-  if (!/^[A-Z0-9]+(-[A-Z0-9]+)*$/.test(codigo)) throw new HttpError(422, 'El código QR solo admite letras, números y guiones (ej. PRY-014).');
-  if (DB.data.equipos.some(e => e.codigo_qr === codigo && (!actual || e.id !== actual.id))) throw new HttpError(409, `El código QR ${codigo} ya está asignado a otro equipo (debe ser único).`);
+  const codigo = normCode(reqStr(body.codigo_qr, 'El código del equipo es obligatorio', 3, 20));
+  if (!/^[A-Z0-9]+(-[A-Z0-9]+)*$/.test(codigo)) throw new HttpError(422, 'El código del equipo solo admite letras, números y guiones (ej. PRY-014).');
+  if (DB.data.equipos.some(e => e.codigo_qr === codigo && (!actual || e.id !== actual.id))) throw new HttpError(409, `El código ${codigo} ya está asignado a otro equipo (debe ser único).`);
   const nombre = reqStr(body.nombre, 'El nombre del equipo es obligatorio', 3, 80);
   const cat = DB.find('categorias', body.categoria_id); if (!cat || !cat.activo) throw new HttpError(422, 'Selecciona una categoría válida.');
   const lab = DB.find('laboratorios', body.laboratorio_id); if (!lab || !lab.activo) throw new HttpError(422, 'Selecciona un laboratorio base válido.');
@@ -847,7 +884,7 @@ function validaEquipo(body, actual) {
   if (num_serie && DB.data.equipos.some(e => e.num_serie === num_serie && (!actual || e.id !== actual.id))) throw new HttpError(409, `El número de serie ${num_serie} ya está registrado.`);
   return { codigo_qr: codigo, nombre, categoria_id: cat.id, laboratorio_id: lab.id, marca: reqStr(body.marca, 'La marca es obligatoria', 1, 40), modelo: reqStr(body.modelo, 'El modelo es obligatorio', 1, 60), num_serie };
 }
-B.on('POST', '/equipos', R.A, { mod: '02 Inventario', desc: 'Alta de equipo (Administrador). El código QR debe ser único.' }, ({ body, user }) => {
+B.on('POST', '/equipos', R.A, { mod: '02 Inventario', desc: 'Alta de equipo (Administrador). El código del equipo debe ser único.' }, ({ body, user }) => {
   const v = validaEquipo(body, null);
   const estado = ['disponible', 'mantenimiento'].includes(body.estado) ? body.estado : 'disponible';
   const e = { id: DB.nextId('equipos'), ...v, estado, creado: nowISO() };
@@ -956,7 +993,7 @@ B.on('POST', '/prestamos', R.AL, { mod: '04 Préstamo', desc: 'Registra préstam
   if (lim.getTime() - Date.now() > 7 * 864e5) throw new HttpError(422, 'La hora límite no puede exceder 7 días.');
   const folio = Rules.nextFolio(); const ruta = `fotos/${folio}_salida.jpg`;
   DB.data.archivos[ruta] = body.foto_salida;
-  const p = { id: DB.nextId('prestamos'), folio, equipo_id: e.id, solicitante_id: s.id, usuario_salida_id: user.id, usuario_devolucion_id: null, fecha_salida: nowISO(), fecha_limite: lim.toISOString(), fecha_devolucion: null, foto_salida_ruta: ruta, foto_llegada_ruta: null, lat_salida: lat, lng_salida: lng, precision_salida: Number(body.precision) || null, ubicacion_simulada_salida: !!body.ubicacion_simulada, lat_llegada: null, lng_llegada: null, precision_llegada: null, ubicacion_simulada_llegada: false, lugar_uso_id: l.id, estado_salida: 'bueno', estado_llegada: null, observaciones_salida: optStr(body.observaciones_salida, 300), observaciones: '', estatus: 'activo' };
+  const p = { id: DB.nextId('prestamos'), folio, equipo_id: e.id, solicitante_id: s.id, usuario_salida_id: user.id, usuario_devolucion_id: null, fecha_salida: nowISO(), fecha_limite: lim.toISOString(), fecha_devolucion: null, foto_salida_ruta: ruta, foto_llegada_ruta: null, lat_salida: lat, lng_salida: lng, precision_salida: Number(body.precision) || null, ubicacion_origen_salida: origenUbic(body.ubicacion_origen), lat_llegada: null, lng_llegada: null, precision_llegada: null, ubicacion_origen_llegada: null, lugar_uso_id: l.id, estado_salida: 'bueno', estado_llegada: null, observaciones_salida: optStr(body.observaciones_salida, 300), observaciones: '', estatus: 'activo' };
   DB.data.prestamos.push(p); e.estado = 'prestado';
   bit(user.id, 'PRESTAMO', `Folio ${folio}: ${e.codigo_qr} a ${s.clave} (${s.nombre}) hasta ${fmtFH(p.fecha_limite)}`);
   persist(); return enrichP(p, true);
@@ -972,7 +1009,7 @@ B.on('PUT', '/prestamos/:id/devolucion', R.AL, { mod: '05 Devolución', desc: 'C
   const [lat, lng] = validaGeo(body.lat, body.lng);
   const now = new Date(); const tarde = now > new Date(p.fecha_limite); const ruta = `fotos/${p.folio}_llegada.jpg`;
   DB.data.archivos[ruta] = body.foto_llegada;
-  Object.assign(p, { usuario_devolucion_id: user.id, fecha_devolucion: now.toISOString(), foto_llegada_ruta: ruta, lat_llegada: lat, lng_llegada: lng, precision_llegada: Number(body.precision) || null, ubicacion_simulada_llegada: !!body.ubicacion_simulada, estado_llegada: body.estado_llegada, observaciones: obs, estatus: tarde ? 'devuelto_tarde' : 'devuelto' });
+  Object.assign(p, { usuario_devolucion_id: user.id, fecha_devolucion: now.toISOString(), foto_llegada_ruta: ruta, lat_llegada: lat, lng_llegada: lng, precision_llegada: Number(body.precision) || null, ubicacion_origen_llegada: origenUbic(body.ubicacion_origen), estado_llegada: body.estado_llegada, observaciones: obs, estatus: tarde ? 'devuelto_tarde' : 'devuelto' });
   const e = DB.find('equipos', p.equipo_id); if (e) e.estado = body.estado_llegada === 'danado' ? 'mantenimiento' : 'disponible';
   bit(user.id, 'DEVOLUCION', `Folio ${p.folio}: ${e ? e.codigo_qr : ''} ${tarde ? 'devuelto tarde' : 'devuelto en tiempo'} · ${body.estado_llegada === 'danado' ? 'con daño → Mantenimiento' : 'bueno → Disponible'}`);
   persist(); return resp(200, enrichP(p, true));
@@ -1036,11 +1073,19 @@ function validaCat(tipo, body, actual) {
   if (DB.data[tipo].some(x => normTxt(x.nombre) === normTxt(nombre) && (!actual || x.id !== actual.id))) throw new HttpError(409, `Ya existe un registro llamado "${nombre}".`);
   const o = { nombre };
   if (tipo === 'categorias') {
-    const pf = reqStr(body.prefijo, 'El prefijo QR es obligatorio', 2, 4).toUpperCase();
+    const pf = reqStr(body.prefijo, 'El prefijo del código es obligatorio', 2, 4).toUpperCase();
     if (!/^[A-Z]{2,4}$/.test(pf)) throw new HttpError(422, 'El prefijo debe tener de 2 a 4 letras (ej. PRY).');
     if (DB.data.categorias.some(x => x.prefijo === pf && (!actual || x.id !== actual.id))) throw new HttpError(409, `El prefijo ${pf} ya se usa en otra categoría.`);
     o.prefijo = pf;
   } else o.edificio = optStr(body.edificio, 60);
+  if (tipo === 'laboratorios') {
+    const has = v => v !== undefined && v !== null && String(v).trim() !== '';
+    if (has(body.lat) || has(body.lng)) {
+      const a = Number(body.lat), b = Number(body.lng);
+      if (!has(body.lat) || !has(body.lng) || !isFinite(a) || !isFinite(b) || Math.abs(a) > 90 || Math.abs(b) > 180) throw new HttpError(422, 'Las coordenadas del laboratorio no son válidas (latitud -90 a 90, longitud -180 a 180).');
+      o.lat = +a.toFixed(6); o.lng = +b.toFixed(6);
+    } else { o.lat = null; o.lng = null; }
+  }
   return o;
 }
 function tipoCat(t) { if (!CATS[t]) throw new HttpError(404, `Catálogo desconocido: ${t}`); return t; }
@@ -1058,15 +1103,31 @@ B.on('PUT', '/catalogos/:tipo/:id', R.A, { mod: '08 Catálogos', desc: 'Edición
   const t = tipoCat(params.tipo); const x = DB.find(t, params.id); if (!x) throw new HttpError(404, 'Registro no encontrado.');
   const v = validaCat(t, { ...x, ...body }, x);
   const activo = typeof body.activo === 'boolean' ? body.activo : x.activo;
+  if (!activo && x.activo && t === 'laboratorios' && DB.data.config && DB.data.config.estacion_laboratorio_id === x.id) throw new HttpError(409, 'Es el laboratorio de la estación actual; cambia primero la estación.');
   if (!activo && x.activo && t !== 'lugares' && catUso(t, x.id) > 0) throw new HttpError(409, `No se puede desactivar: hay ${catUso(t, x.id)} equipo(s) asignados.`);
   Object.assign(x, v, { activo }); bit(user.id, 'CATALOGO_EDICION', `${CATS[t].label}: ${x.nombre}${activo ? '' : ' (baja)'}`); persist();
   return resp(200, x);
 });
 B.on('DELETE', '/catalogos/:tipo/:id', R.A, { mod: '08 Catálogos', desc: 'Baja lógica en catálogo.' }, ({ params, user }) => {
   const t = tipoCat(params.tipo); const x = DB.find(t, params.id); if (!x) throw new HttpError(404, 'Registro no encontrado.');
+  if (t === 'laboratorios' && DB.data.config && DB.data.config.estacion_laboratorio_id === x.id) throw new HttpError(409, 'Es el laboratorio de la estación actual; cambia primero la estación.');
   if (t !== 'lugares' && catUso(t, x.id) > 0) throw new HttpError(409, `No se puede dar de baja: hay ${catUso(t, x.id)} equipo(s) asignados.`);
   x.activo = false; bit(user.id, 'CATALOGO_BAJA', `${CATS[t].label}: ${x.nombre}`); persist();
   return resp(200, { ok: true });
+});
+
+/* ---------------- Endpoints · 08 Configuración de la estación (reemplaza al GPS en PC de escritorio) ---------------- */
+B.on('GET', '/config/estacion', R.ANY, { mod: '08 Estación', desc: 'Laboratorio donde está instalada la computadora y sus coordenadas fijas (se guardan en cada movimiento).' }, () => {
+  const l = estacionActual();
+  return { laboratorio: l ? { id: l.id, nombre: l.nombre, edificio: l.edificio, lat: l.lat, lng: l.lng } : null, configurada: !!(l && l.lat != null), referencia: CONFIG.UBICACION_REFERENCIA };
+});
+B.on('PUT', '/config/estacion', R.A, { mod: '08 Estación', desc: 'Define en qué laboratorio está la computadora (Administrador).' }, ({ body, user }) => {
+  const l = DB.find('laboratorios', body.laboratorio_id);
+  if (!l || !l.activo) throw new HttpError(422, 'Selecciona un laboratorio activo.');
+  if (l.lat == null || l.lng == null) throw new HttpError(422, 'Ese laboratorio no tiene coordenadas. Edítalo en Catálogos y captura latitud y longitud.');
+  DB.data.config = { ...(DB.data.config || {}), estacion_laboratorio_id: l.id };
+  bit(user.id, 'CONFIG_ESTACION', `Estación asignada a ${l.nombre}`); persist();
+  return resp(200, { laboratorio: { id: l.id, nombre: l.nombre, edificio: l.edificio, lat: l.lat, lng: l.lng }, configurada: true });
 });
 
 /* ---------------- Endpoints · 07 Reportes ---------------- */
@@ -1105,8 +1166,8 @@ B.on('GET', '/bitacora', R.A, { mod: '08 Bitácora', desc: 'Auditoría de acceso
   const limit = Math.min(Number(query.limit) || 300, 1000);
   return { total: out.length, registros: out.slice(0, limit), acciones: Object.keys(ACCIONES_BITACORA) };
 });
-B.on('POST', '/bitacora/evento', R.ANY, { mod: '08 Bitácora', desc: 'Registra eventos del cliente (exportaciones PDF, etiquetas QR).' }, ({ body, user }) => {
-  const permitidas = ['REPORTE_PDF', 'COMPROBANTE_PDF', 'ETIQUETA_QR'];
+B.on('POST', '/bitacora/evento', R.ANY, { mod: '08 Bitácora', desc: 'Registra eventos del cliente (exportaciones PDF, etiquetas impresas).' }, ({ body, user }) => {
+  const permitidas = ['REPORTE_PDF', 'COMPROBANTE_PDF', 'ETIQUETA'];
   if (!permitidas.includes(body.accion)) throw new HttpError(422, 'Acción de bitácora no permitida.');
   bit(user.id, body.accion, optStr(body.detalle, 200)); persist(); return { ok: true };
 });
@@ -1131,7 +1192,7 @@ B.on('POST', '/respaldo/restaurar', R.A, { mod: '08 Respaldo', desc: 'Restaura u
   for (const t of tablas) if (!Array.isArray(d[t])) throw new HttpError(422, `El respaldo no contiene la tabla "${t}".`);
   if (typeof d.archivos !== 'object' || d.archivos === null) throw new HttpError(422, 'El respaldo no contiene las fotos.');
   if (!d.usuarios.some(u => u.activo && u.rol === 'administrador' && u.salt && u.pin_hash)) throw new HttpError(422, 'El respaldo no tiene un Administrador activo.');
-  DB.data = { ...d, version: CONFIG.SCHEMA_VERSION, contadores: d.contadores || { folio: d.prestamos.length + 100 }, sesion_activa: null };
+  DB.data = { ...d, version: CONFIG.SCHEMA_VERSION, contadores: d.contadores || { folio: d.prestamos.length + 100 }, config: d.config || { estacion_laboratorio_id: (d.laboratorios.find(l => l.activo) || {}).id || null }, sesion_activa: null };
   bit(null, 'RESPALDO_RESTAURADO', `Restaurado por ${user.nombre} · respaldo del ${fmtFH(r.generado)}`); persist();
   return resp(200, { ok: true, requiere_login: true, tablas: conteoTablas(DB.data) });
 });
@@ -1213,7 +1274,8 @@ const Api = {
   equipos: {
     list: q => ApiService.get('/equipos', q),
     get: id => ApiService.get(`/equipos/${id}`),
-    porQR: codigo => ApiService.get(`/equipos/qr/${encodeURIComponent(normCode(codigo))}`),
+    porCodigo: codigo => ApiService.get(`/equipos/codigo/${encodeURIComponent(normCode(codigo))}`),
+    buscar: q => ApiService.get('/equipos/buscar', q),
     historial: id => ApiService.get(`/equipos/${id}/historial`),
     create: d => ApiService.post('/equipos', d),
     update: (id, d) => ApiService.put(`/equipos/${id}`, d),
@@ -1247,6 +1309,10 @@ const Api = {
     update: (tipo, id, d) => ApiService.put(`/catalogos/${tipo}/${id}`, d),
     remove: (tipo, id) => ApiService.del(`/catalogos/${tipo}/${id}`)
   },
+  config: {
+    estacion: () => ApiService.get('/config/estacion'),
+    setEstacion: laboratorio_id => ApiService.put('/config/estacion', { laboratorio_id })
+  },
   reportes: { get: q => ApiService.get('/reportes', q) },
   bitacora: {
     list: q => ApiService.get('/bitacora', q),
@@ -1263,8 +1329,10 @@ const Api = {
 /* ============================== 8. APIS DEL DISPOSITIVO / NAVEGADOR ==============================
  * Equivalencias con los paquetes de pub.dev del documento:
  *  CameraService  -> MediaDevices.getUserMedia + <input capture>   (image_picker)
- *  QRService      -> qrcodejs (qr_flutter) + html5-qrcode (mobile_scanner)
- *  GeoService     -> Geolocation API                               (geolocator)
+ *  BarcodeService -> JsBarcode CODE128 (etiquetas y folios; reemplaza a qr_flutter)
+ *  EquipoPicker / equipoAutocomplete -> identificar equipo sin cámara (reemplaza a mobile_scanner);
+ *                    compatible con lector de código de barras USB (actúa como teclado + Enter)
+ *  GeoService     -> ubicación fija de la estación + Geolocation API opcional (geolocator)
  *  NotifyService  -> Notifications API + toasts                    (flutter_local_notifications)
  *  PdfService     -> jsPDF + AutoTable / window.print              (pdf · printing)
  *  Charts         -> Chart.js                                      (fl_chart)
@@ -1318,53 +1386,126 @@ const CameraService = {
   }
 };
 
-const QRService = {
-  render(el, text, size = 160) {
+const BarcodeService = {
+  OPTS: { format: 'CODE128', lineColor: '#0b2545', background: '#ffffff', margin: 8, font: 'monospace', fontOptions: 'bold' },
+  ok() { return typeof window.JsBarcode === 'function'; },
+  /** Dibuja un código de barras SVG dentro de el. Si la librería no cargó, muestra el código en texto grande. */
+  render(el, text, o = {}) {
     el.innerHTML = '';
-    if (!window.QRCode) { el.innerHTML = `<div class="qr-fallback">${esc(text)}</div>`; return; }
-    new QRCode(el, { text, width: size, height: size, colorDark: '#0b2545', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-    el.removeAttribute('title');
+    if (!this.ok() || !text) { el.innerHTML = `<div class="code-fallback">${esc(text || '—')}</div>`; return; }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(svg);
+    try { JsBarcode(svg, String(text), { ...this.OPTS, width: o.width || 2, height: o.height || 56, fontSize: o.fontSize || 16, displayValue: o.displayValue !== false }); }
+    catch (e) { el.innerHTML = `<div class="code-fallback">${esc(text)}</div>`; }
   },
-  toDataURL(text, size = 200) {
-    if (!window.QRCode) return null;
-    const div = document.createElement('div');
-    new QRCode(div, { text, width: size, height: size, colorDark: '#0b2545', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-    const c = div.querySelector('canvas'); if (c) return c.toDataURL('image/png');
-    const img = div.querySelector('img'); return img ? img.src : null;
-  },
-  /** Abre el escáner; resuelve con el texto leído o null si se cancela. */
-  scan(codes = []) {
+  /** PNG para PDF / impresión: { data, w, h } o null. */
+  toImage(text, o = {}) {
+    if (!this.ok() || !text) return null;
+    const c = document.createElement('canvas');
+    try { JsBarcode(c, String(text), { ...this.OPTS, width: o.width || 3, height: o.height || 90, fontSize: o.fontSize || 22, displayValue: o.displayValue !== false }); return { data: c.toDataURL('image/png'), w: c.width, h: c.height }; }
+    catch (e) { return null; }
+  }
+};
+
+/** Resalta la coincidencia del texto buscado (todo escapado). */
+function hl(text, q) {
+  const t = String(text ?? ''); const n = normTxt(q); if (!n) return esc(t);
+  const i = normTxt(t).indexOf(n); if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + n.length)) + '</mark>' + esc(t.slice(i + n.length));
+}
+
+/**
+ * Autocompletado de equipos sobre un <input>. Consume GET /equipos/buscar.
+ * - Flechas ↑ ↓ y Enter para elegir; Esc para cerrar.
+ * - Lector USB: escribe el código completo + Enter → se usa tal cual (no espera la lista).
+ * opts: { estados:['disponible'], onSelect(codigo) }
+ */
+function equipoAutocomplete(input, opts) {
+  const wrap = input.closest('.ac-wrap') || input.parentElement;
+  const list = document.createElement('div'); list.className = 'ac-list d-none'; list.setAttribute('role', 'listbox'); wrap.appendChild(list);
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false');
+  let items = [], active = -1, listQ = '', seq = 0;
+  const hide = () => { list.classList.add('d-none'); input.setAttribute('aria-expanded', 'false'); };
+  const paint = () => {
+    list.innerHTML = items.length ? items.map((e, i) => `<div class="ac-item ${i === active ? 'active' : ''} ${e.seleccionable ? '' : 'disabled'}" role="option" data-i="${i}" aria-selected="${i === active}">
+        <div class="eq-icon" style="width:38px;height:38px;font-size:1.1rem"><i class="bi ${catIcon(e.categoria)}"></i></div>
+        <div class="flex-grow-1 min-w-0"><div><strong class="font-monospace">${hl(e.codigo_qr, listQ)}</strong> · ${hl(e.nombre, listQ)}</div><div class="small text-muted text-truncate">${esc(e.categoria)} · ${hl(e.marca + ' ' + e.modelo, listQ)} · Serie ${hl(e.num_serie || '—', listQ)}</div></div>
+        <div class="text-end">${badgeEq(e.estado)}${e.seleccionable ? '' : '<div class="small text-muted">No seleccionable</div>'}</div></div>`).join('')
+      : `<div class="ac-empty"><i class="bi bi-search me-1"></i>Sin coincidencias para "${esc(listQ)}".</div>`;
+    list.classList.remove('d-none'); input.setAttribute('aria-expanded', 'true');
+    const a = list.querySelector('.ac-item.active'); if (a) a.scrollIntoView({ block: 'nearest' });
+  };
+  const choose = e => { if (!e) return; if (!e.seleccionable) { toast(`${e.codigo_qr} está en estado ${EST_EQ[e.estado][0]} y no se puede elegir aquí.`, 'warning'); return; } input.value = e.codigo_qr; hide(); opts.onSelect(e.codigo_qr); };
+  const search = debounce(async () => {
+    const q = input.value.trim(); if (!q) { hide(); return; }
+    const my = ++seq;
+    try {
+      const r = await Api.equipos.buscar({ q, estado: (opts.estados || []).join(','), limit: 8 });
+      if (my !== seq || input.value.trim() !== q || document.activeElement !== input) return;
+      items = r; listQ = q; active = items.findIndex(x => x.seleccionable); paint();
+    } catch (e) { hide(); }
+  }, 180);
+  input.addEventListener('input', search);
+  input.addEventListener('focus', () => { if (input.value.trim() && items.length && listQ === input.value.trim()) paint(); });
+  input.addEventListener('blur', () => setTimeout(hide, 160));
+  input.addEventListener('keydown', ev => {
+    const open = !list.classList.contains('d-none') && items.length;
+    if (ev.key === 'ArrowDown' && open) { ev.preventDefault(); active = Math.min(items.length - 1, active + 1); paint(); }
+    else if (ev.key === 'ArrowUp' && open) { ev.preventDefault(); active = Math.max(0, active - 1); paint(); }
+    else if (ev.key === 'Escape') { hide(); }
+    else if (ev.key === 'Enter') {
+      ev.preventDefault(); seq++; // cancela búsquedas pendientes
+      const v = input.value.trim(); if (!v) return;
+      const exact = items.find(x => x.codigo_qr === normCode(v));
+      if (open && listQ === v && !exact && active >= 0) choose(items[active]);
+      else { hide(); opts.onSelect(normCode(v)); } // código exacto o lector USB
+    }
+  });
+  list.addEventListener('mousedown', ev => { const it = ev.target.closest('.ac-item'); if (!it) return; ev.preventDefault(); choose(items[Number(it.dataset.i)]); });
+  return { close: hide };
+}
+
+/**
+ * Selector visual por tarjetas (modal). Resuelve con el código elegido o null.
+ * opts: { title, estados:['disponible'] | null, hint }
+ */
+const EquipoPicker = {
+  async open(opts = {}) {
+    let equipos, cats, labs;
+    try { [equipos, cats, labs] = await Promise.all([Api.equipos.list({}), Api.catalogos.list('categorias', { activo: 1 }), Api.catalogos.list('laboratorios', { activo: 1 })]); }
+    catch (e) { apiError(e, 'Equipos'); return null; }
     return new Promise(resolve => {
-      const el = $('#scanModal'); const modal = bootstrap.Modal.getOrCreateInstance(el);
-      const msg = $('#scanMsg'), input = $('#scanInput'), form = $('#scanManual'), fileIn = $('#scanFile');
-      let done = false, scanner = null;
-      $('#scanCodes').innerHTML = codes.map(c => `<option value="${esc(c.codigo_qr)}">${esc(c.nombre)}</option>`).join('');
-      input.value = ''; msg.classList.add('d-none'); $('#qrReader').innerHTML = ''; form.classList.remove('was-validated');
-      const warn = t => { msg.textContent = t; msg.classList.remove('d-none'); };
-      const stop = async () => { const s = scanner; scanner = null; if (s) { try { if (s.isScanning) await s.stop(); s.clear(); } catch (e) { /* ya detenido */ } } };
-      const cleanup = () => { form.onsubmit = null; fileIn.onchange = null; el.removeEventListener('hidden.bs.modal', onHidden); el.removeEventListener('shown.bs.modal', onShown); };
-      const finish = val => { if (done) return; done = true; cleanup(); stop(); resolve(val ? normCode(val) : null); modal.hide(); };
-      const onHidden = () => { if (!done) { done = true; cleanup(); stop(); resolve(null); } };
-      const onShown = () => {
-        if (done) return;
-        if (!window.Html5Qrcode) { warn('La librería de escaneo no está disponible (requiere conexión la primera vez). Escribe el código.'); return; }
-        try {
-          scanner = new Html5Qrcode('qrReader', { verbose: false });
-          scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 220, height: 220 } }, text => finish(text), () => { })
-            .catch(err => warn(`No se pudo abrir la cámara (${(err && err.name) || err}). Usa el código manual o lee el QR desde una imagen.`));
-        } catch (e) { warn('No se pudo iniciar el escáner: ' + e.message); }
+      const el = $('#pickModal'); const m = bootstrap.Modal.getOrCreateInstance(el);
+      const q = $('#pickQ'), cat = $('#pickCat'), lab = $('#pickLab'), grid = $('#pickGrid');
+      const ok = x => !opts.estados || opts.estados.includes(x.estado);
+      let value = null;
+      $('#pickTitleTxt').textContent = opts.title || 'Identificar equipo';
+      $('#pickHint').innerHTML = esc(opts.hint || 'Haz clic en una tarjeta o escribe el código y presiona Enter.');
+      q.value = ''; cat.innerHTML = '<option value="">Todas las categorías</option>' + cats.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('');
+      lab.innerHTML = '<option value="">Todos los laboratorios</option>' + labs.map(l => `<option value="${l.id}">${esc(l.nombre)}</option>`).join('');
+      const filtrar = () => {
+        const t = q.value.trim();
+        return equipos.filter(x => (!cat.value || x.categoria_id === Number(cat.value)) && (!lab.value || x.laboratorio_id === Number(lab.value)) && (!t || matchQ(t, x.codigo_qr, x.nombre, x.marca, x.modelo, x.num_serie)))
+          .sort((a, b) => (ok(b) - ok(a)) || a.codigo_qr.localeCompare(b.codigo_qr));
       };
-      el.addEventListener('hidden.bs.modal', onHidden);
-      el.addEventListener('shown.bs.modal', onShown);
-      form.onsubmit = ev => { ev.preventDefault(); if (!form.checkValidity()) { form.classList.add('was-validated'); return; } finish(input.value); };
-      fileIn.onchange = async () => {
-        const f = fileIn.files[0]; fileIn.value = ''; if (!f) return;
-        if (!window.Html5Qrcode) { warn('La librería de escaneo no está disponible.'); return; }
-        await stop();
-        try { const s = new Html5Qrcode('qrReader', { verbose: false }); scanner = s; const t = await s.scanFile(f, false); finish(t); }
-        catch (e) { warn('No se detectó un código QR en la imagen.'); }
+      const render = () => {
+        const l = filtrar(); const t = q.value.trim();
+        grid.innerHTML = l.length ? l.map(x => `<div class="col-sm-6 col-lg-4 col-xl-3"><div class="card eq-card ${ok(x) ? '' : 'disabled'}" tabindex="${ok(x) ? 0 : -1}" data-code="${esc(x.codigo_qr)}" role="button" aria-disabled="${!ok(x)}"><div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2"><div class="eq-icon"><i class="bi ${catIcon(x.categoria)}"></i></div>${badgeEq(x.estado)}</div>
+            <div class="fw-bold font-monospace">${hl(x.codigo_qr, t)}</div><div class="small fw-semibold">${hl(x.nombre, t)}</div>
+            <div class="small text-muted">${esc(x.categoria)} · ${esc(x.laboratorio)}</div>${ok(x) ? '' : '<div class="small text-danger mt-1"><i class="bi bi-slash-circle me-1"></i>No disponible para esta operación</div>'}</div></div></div>`).join('')
+          : `<div class="col-12"><div class="empty-state"><i class="bi bi-search"></i>Sin equipos con esos filtros.</div></div>`;
+        $('#pickHint').innerHTML = `${esc(opts.hint || 'Haz clic en una tarjeta o escribe el código y presiona Enter.')} · <strong>${l.filter(ok).length}</strong> seleccionable(s) de ${l.length}.`;
       };
-      modal.show();
+      const pick = code => { const x = equipos.find(e => e.codigo_qr === code); if (!x) return; if (!ok(x)) { toast(`${x.codigo_qr} está en estado ${EST_EQ[x.estado][0]}.`, 'warning'); return; } value = code; m.hide(); };
+      const onClick = ev => { const c = ev.target.closest('.eq-card'); if (c) pick(c.dataset.code); };
+      const onKey = ev => { const c = ev.target.closest('.eq-card'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); pick(c.dataset.code); } };
+      const onQKey = ev => { if (ev.key !== 'Enter') return; ev.preventDefault(); const v = normCode(q.value); const exact = equipos.find(e => e.codigo_qr === v); if (exact) return pick(exact.codigo_qr); const l = filtrar().filter(ok); if (l.length === 1) pick(l[0].codigo_qr); else toast(l.length ? 'Hay varias coincidencias: elige una tarjeta.' : 'No hay coincidencias seleccionables.', 'info'); };
+      const onShown = () => q.focus();
+      const onHidden = () => { grid.removeEventListener('click', onClick); grid.removeEventListener('keydown', onKey); q.removeEventListener('keydown', onQKey); q.oninput = cat.onchange = lab.onchange = null; el.removeEventListener('shown.bs.modal', onShown); resolve(value); };
+      grid.addEventListener('click', onClick); grid.addEventListener('keydown', onKey); q.addEventListener('keydown', onQKey);
+      q.oninput = debounce(render, 120); cat.onchange = render; lab.onchange = render;
+      el.addEventListener('shown.bs.modal', onShown); el.addEventListener('hidden.bs.modal', onHidden, { once: true });
+      render(); m.show();
     });
   }
 };
@@ -1374,12 +1515,12 @@ const GeoService = {
     return new Promise((resolve, reject) => {
       if (!('geolocation' in navigator)) return reject(new Error('Este navegador no soporta geolocalización.'));
       navigator.geolocation.getCurrentPosition(
-        pos => resolve({ lat: +pos.coords.latitude.toFixed(6), lng: +pos.coords.longitude.toFixed(6), precision: Math.round(pos.coords.accuracy), simulada: false, fecha: new Date(pos.timestamp).toISOString() }),
+        pos => resolve({ lat: +pos.coords.latitude.toFixed(6), lng: +pos.coords.longitude.toFixed(6), precision: Math.round(pos.coords.accuracy), origen: 'gps', fecha: new Date(pos.timestamp).toISOString() }),
         err => reject(new Error(({ 1: 'Permiso de ubicación denegado.', 2: 'La ubicación no está disponible.', 3: 'Se agotó el tiempo para obtener la ubicación.' })[err.code] || 'No se pudo obtener la ubicación.')),
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     });
   },
-  referencia() { const r = CONFIG.UBICACION_REFERENCIA; return { lat: +(r.lat + (Math.random() - .5) * .0006).toFixed(6), lng: +(r.lng + (Math.random() - .5) * .0006).toFixed(6), precision: 25, simulada: true, fecha: nowISO() }; }
+  referencia() { const r = CONFIG.UBICACION_REFERENCIA; return { lat: r.lat, lng: r.lng, precision: null, origen: 'referencia', lugar: r.nombre, fecha: nowISO() }; }
 };
 
 const NotifyService = {
@@ -1485,24 +1626,47 @@ function printHTML(html) {
   window.addEventListener('afterprint', done);
   setTimeout(() => { window.print(); setTimeout(() => { if (document.body.classList.contains('printing')) done(); }, 1500); }, 200);
 }
-/** Widget de GPS reutilizable (préstamo y devolución). */
-function geoWidget(el, onChange) {
+/**
+ * Widget de ubicación (préstamo y devolución). En PC de escritorio el GPS no es confiable, así que por defecto
+ * se usan las coordenadas fijas del laboratorio donde está la estación (GET /config/estacion).
+ * En una laptop se puede intentar el GPS del navegador con un botón.
+ */
+function ubicacionWidget(el, estacion, onChange) {
   const ctl = { value: null };
-  const bind = () => $$('[data-geo]', el).forEach(b => { b.onclick = () => b.dataset.geo === 'sim' ? ok(GeoService.referencia()) : run(); });
-  const ok = g => { ctl.value = g; el.innerHTML = `<div class="alert alert-success d-flex align-items-center gap-2 mb-0 py-2"><i class="bi bi-geo-alt-fill fs-5"></i><div class="small flex-grow-1"><strong>${g.simulada ? 'Ubicación de referencia (simulada)' : 'Ubicación GPS obtenida'}</strong><br>${esc(coordsText(g))}</div><button type="button" class="btn btn-sm btn-outline-success" data-geo="retry" title="Volver a leer GPS"><i class="bi bi-arrow-repeat"></i></button></div>`; bind(); onChange && onChange(g); };
-  const fail = m => { ctl.value = null; el.innerHTML = `<div class="alert alert-warning mb-0 py-2 small"><i class="bi bi-exclamation-triangle me-1"></i>${esc(m)} Sin internet la app solo guarda coordenadas, no usa mapas en línea.<div class="mt-2 d-flex gap-2 flex-wrap"><button type="button" class="btn btn-sm btn-warning" data-geo="retry"><i class="bi bi-crosshair me-1"></i>Reintentar GPS</button><button type="button" class="btn btn-sm btn-outline-secondary" data-geo="sim"><i class="bi bi-pin-map me-1"></i>Usar ubicación de referencia</button></div></div>`; bind(); onChange && onChange(null); };
-  const run = async () => { el.innerHTML = spinnerSm('Obteniendo ubicación GPS…'); try { ok(await GeoService.get()); } catch (e) { fail(e.message); } };
-  ctl.retry = run; run(); return ctl;
+  const fromEstacion = () => {
+    const l = estacion && estacion.laboratorio;
+    if (l && l.lat != null) return { lat: l.lat, lng: l.lng, precision: null, origen: 'estacion', lugar: `${l.nombre}${l.edificio ? ' · ' + l.edificio : ''}` };
+    return GeoService.referencia();
+  };
+  const show = (g, aviso, silent) => {
+    ctl.value = g;
+    const titulo = g.origen === 'gps' ? 'GPS del navegador' : g.origen === 'referencia' ? 'Ubicación de referencia' : 'Ubicación fija de la estación';
+    el.innerHTML = `<div class="alert ${g.origen === 'referencia' ? 'alert-warning' : 'alert-success'} d-flex align-items-center gap-2 mb-0 py-2"><i class="bi ${g.origen === 'gps' ? 'bi-crosshair' : 'bi-pc-display-horizontal'} fs-5"></i>
+      <div class="small flex-grow-1"><strong>${titulo}</strong>${g.lugar ? ' · ' + esc(g.lugar) : ''}<br><span class="font-monospace">${esc(Number(g.lat).toFixed(6))}, ${esc(Number(g.lng).toFixed(6))}</span>${g.precision ? ` (±${esc(g.precision)} m)` : ''}${aviso ? `<div class="text-warning-emphasis">${esc(aviso)}</div>` : ''}</div>
+      ${g.origen === 'gps' ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-u="est" title="Volver a la ubicación de la estación"><i class="bi bi-pc-display-horizontal"></i></button>' : '<button type="button" class="btn btn-sm btn-outline-success" data-u="gps" title="Intentar con el GPS del navegador (laptop)"><i class="bi bi-crosshair me-1"></i>GPS</button>'}</div>`;
+    const b = el.querySelector('[data-u]');
+    b.onclick = async () => {
+      if (b.dataset.u === 'est') return show(fromEstacion());
+      el.querySelector('[data-u]').disabled = true;
+      try { const g2 = await GeoService.get(); show(g2, g2.precision > 1000 ? 'Precisión baja: en computadoras el navegador estima la ubicación por la red.' : ''); }
+      catch (e) { toast(`${e.message} Se conserva la ubicación de la estación.`, 'info', 'GPS'); show(fromEstacion()); }
+    };
+    if (!silent && onChange) onChange(g);
+  };
+  const g = fromEstacion();
+  // La carga inicial no dispara onChange: la vista llama a su propio render al terminar de inicializarse
+  show(g, g.origen === 'referencia' ? 'La estación no está configurada: el Administrador debe asignarla en Catálogos › Laboratorios.' : '', true);
+  return ctl;
 }
 
 /* ---------- Comprobante, detalle de préstamo y PDF ---------- */
-function comprobanteHTML(p, qrImg) {
-  const gS = { lat: p.lat_salida, lng: p.lng_salida, precision: p.precision_salida, simulada: p.ubicacion_simulada_salida };
-  const gL = { lat: p.lat_llegada, lng: p.lng_llegada, precision: p.precision_llegada, simulada: p.ubicacion_simulada_llegada };
+function comprobanteHTML(p, bcImg) {
+  const gS = { lat: p.lat_salida, lng: p.lng_salida, precision: p.precision_salida, origen: p.ubicacion_origen_salida };
+  const gL = { lat: p.lat_llegada, lng: p.lng_llegada, precision: p.precision_llegada, origen: p.ubicacion_origen_llegada };
   const row = (k, v) => `<dt class="col-sm-4">${k}</dt><dd class="col-sm-8 mb-1">${v}</dd>`;
   return `<div class="comprobante">
     <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3 gap-2">
-      <div><div class="fw-bold fs-5 text-navy"><i class="bi bi-qr-code-scan me-1"></i>PrestaLab</div><div class="small text-muted">DTIC · Universidad Tecnológica de Tecámac</div></div>
+      <div><div class="fw-bold fs-5 text-navy"><i class="bi bi-upc-scan me-1"></i>PrestaLab</div><div class="small text-muted">DTIC · Universidad Tecnológica de Tecámac</div></div>
       <div class="text-end"><div class="small text-muted">Comprobante de préstamo</div><div class="fw-bold fs-5">${esc(p.folio)}</div>${badgeP(p.estatus)}</div>
     </div>
     <div class="row g-3">
@@ -1513,12 +1677,12 @@ function comprobanteHTML(p, qrImg) {
         ${row('Salida', esc(fmtFH(p.fecha_salida)))}
         ${row('Hora límite', `<strong>${esc(fmtFH(p.fecha_limite))}</strong>`)}
         ${row('Lugar de uso', esc(p.lugar_uso))}
-        ${row('GPS salida', esc(coordsText(gS)))}
+        ${row('Ubicación salida', esc(coordsText(gS)))}
         ${row('Registró', esc(p.usuario_salida))}
         ${p.observaciones_salida ? row('Obs. salida', esc(p.observaciones_salida)) : ''}
-        ${p.fecha_devolucion ? row('Devolución', esc(fmtFH(p.fecha_devolucion)) + (p.minutos_retraso ? ` <span class="text-danger">(+${esc(fmtDur(p.minutos_retraso))})</span>` : '')) + row('Estado llegada', badgeLlegada(p.estado_llegada)) + row('GPS llegada', esc(coordsText(gL))) + row('Recibió', esc(p.usuario_devolucion || '—')) + (p.observaciones ? row('Observaciones', esc(p.observaciones)) : '') : ''}
+        ${p.fecha_devolucion ? row('Devolución', esc(fmtFH(p.fecha_devolucion)) + (p.minutos_retraso ? ` <span class="text-danger">(+${esc(fmtDur(p.minutos_retraso))})</span>` : '')) + row('Estado llegada', badgeLlegada(p.estado_llegada)) + row('Ubicación llegada', esc(coordsText(gL))) + row('Recibió', esc(p.usuario_devolucion || '—')) + (p.observaciones ? row('Observaciones', esc(p.observaciones)) : '') : ''}
       </dl></div>
-      <div class="col-sm-4 text-center"><div id="qrComp" class="qr-box d-inline-block">${qrImg ? `<img src="${esc(qrImg)}" alt="QR del folio" width="130" height="130">` : ''}</div><div class="small text-muted mt-1">Folio en código QR</div></div>
+      <div class="col-sm-4 text-center"><div class="small text-muted">Folio</div><div class="folio-big mb-1">${esc(p.folio)}</div><div id="bcComp" class="code-box d-inline-block">${bcImg ? `<img src="${esc(bcImg)}" alt="Código de barras del folio" style="max-width:220px">` : ''}</div><div class="small text-muted mt-1">Código de barras del folio</div></div>
     </div>
     <div class="row g-2 mt-2">
       <div class="col-6"><div class="small fw-semibold mb-1">Foto de salida</div>${photoBox(p.foto_salida_data, 'Foto de salida')}</div>
@@ -1534,8 +1698,8 @@ const PrestamoUI = {
       title: `<i class="bi bi-receipt me-2"></i>Comprobante ${esc(p.folio)}`, size: 'lg', body: comprobanteHTML(p),
       footer: `<button class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-outline-primary" id="cPrint"><i class="bi bi-printer me-1"></i>Imprimir</button><button class="btn btn-success" id="cPdf"><i class="bi bi-file-earmark-pdf me-1"></i>Descargar PDF</button>`
     });
-    QRService.render($('#qrComp', ref.el), p.folio, 130);
-    $('#cPrint', ref.el).onclick = () => printHTML(comprobanteHTML(p, QRService.toDataURL(p.folio, 200)));
+    BarcodeService.render($('#bcComp', ref.el), p.folio, { height: 48, fontSize: 13, width: 1.6 });
+    $('#cPrint', ref.el).onclick = () => { const bc = BarcodeService.toImage(p.folio); printHTML(comprobanteHTML(p, bc && bc.data)); };
     $('#cPdf', ref.el).onclick = () => PdfService.comprobante(p);
   },
   async detalle(id) {
@@ -1545,9 +1709,9 @@ const PrestamoUI = {
       title: `<i class="bi bi-journal-text me-2"></i>Préstamo ${esc(p.folio)}`, size: 'lg', body: comprobanteHTML(p),
       footer: `<button class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button>${abierto && canOp ? `<button class="btn btn-primary" id="dDev"><i class="bi bi-box-arrow-in-down-left me-1"></i>Registrar devolución</button>` : ''}<button class="btn btn-outline-primary" id="dPrint"><i class="bi bi-printer me-1"></i>Imprimir</button><button class="btn btn-success" id="dPdf"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>`
     });
-    QRService.render($('#qrComp', ref.el), p.folio, 130);
+    BarcodeService.render($('#bcComp', ref.el), p.folio, { height: 48, fontSize: 13, width: 1.6 });
     const dev = $('#dDev', ref.el); if (dev) dev.onclick = () => ref.then(() => App.go('#/devolucion?equipo=' + encodeURIComponent(p.equipo.codigo_qr)));
-    $('#dPrint', ref.el).onclick = () => printHTML(comprobanteHTML(p, QRService.toDataURL(p.folio, 200)));
+    $('#dPrint', ref.el).onclick = () => { const bc = BarcodeService.toImage(p.folio); printHTML(comprobanteHTML(p, bc && bc.data)); };
     $('#dPdf', ref.el).onclick = () => PdfService.comprobante(p);
   }
 };
@@ -1575,15 +1739,15 @@ const PdfService = {
     doc.text(data ? 'Foto de demostración (SVG): consúltala en la app' : 'Sin foto', x + w / 2, y + 2 + h / 2, { align: 'center' }); doc.setTextColor(30, 41, 55);
   },
   comprobante(p) {
-    if (!this.ok()) { toast('jsPDF no está disponible; se abrirá la impresión del navegador (puedes guardar como PDF).', 'info'); printHTML(comprobanteHTML(p, QRService.toDataURL(p.folio, 200))); return; }
+    if (!this.ok()) { toast('jsPDF no está disponible; se abrirá la impresión del navegador (puedes guardar como PDF).', 'info'); const bc = BarcodeService.toImage(p.folio); printHTML(comprobanteHTML(p, bc && bc.data)); return; }
     const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'mm', format: 'letter' });
     this.header(doc, 'Comprobante de préstamo', p.folio);
-    const rows = [['Estatus', EST_P[p.estatus][0]], ['Equipo', `${p.equipo.codigo_qr} · ${p.equipo.nombre}`], ['Categoría', p.equipo.categoria], ['Solicitante', `${p.solicitante.nombre} (${p.solicitante.clave}, ${p.solicitante.tipo}, ${p.solicitante.grupo || 'sin grupo'})`], ['Salida', fmtFH(p.fecha_salida)], ['Hora límite', fmtFH(p.fecha_limite)], ['Lugar de uso', p.lugar_uso], ['GPS salida', coordsText({ lat: p.lat_salida, lng: p.lng_salida, precision: p.precision_salida, simulada: p.ubicacion_simulada_salida })], ['Registró', p.usuario_salida]];
+    const rows = [['Estatus', EST_P[p.estatus][0]], ['Equipo', `${p.equipo.codigo_qr} · ${p.equipo.nombre}`], ['Categoría', p.equipo.categoria], ['Solicitante', `${p.solicitante.nombre} (${p.solicitante.clave}, ${p.solicitante.tipo}, ${p.solicitante.grupo || 'sin grupo'})`], ['Salida', fmtFH(p.fecha_salida)], ['Hora límite', fmtFH(p.fecha_limite)], ['Lugar de uso', p.lugar_uso], ['Ubicación salida', coordsText({ lat: p.lat_salida, lng: p.lng_salida, precision: p.precision_salida, origen: p.ubicacion_origen_salida })], ['Registró', p.usuario_salida]];
     if (p.observaciones_salida) rows.push(['Obs. salida', p.observaciones_salida]);
-    if (p.fecha_devolucion) rows.push(['Devolución', fmtFH(p.fecha_devolucion) + (p.minutos_retraso ? ` (+${fmtDur(p.minutos_retraso)})` : '')], ['Estado llegada', p.estado_llegada === 'danado' ? 'Con daño' : 'Bueno'], ['GPS llegada', coordsText({ lat: p.lat_llegada, lng: p.lng_llegada, precision: p.precision_llegada, simulada: p.ubicacion_simulada_llegada })], ['Recibió', p.usuario_devolucion || '—'], ['Observaciones', p.observaciones || '—']);
+    if (p.fecha_devolucion) rows.push(['Devolución', fmtFH(p.fecha_devolucion) + (p.minutos_retraso ? ` (+${fmtDur(p.minutos_retraso)})` : '')], ['Estado llegada', p.estado_llegada === 'danado' ? 'Con daño' : 'Bueno'], ['Ubicación llegada', coordsText({ lat: p.lat_llegada, lng: p.lng_llegada, precision: p.precision_llegada, origen: p.ubicacion_origen_llegada })], ['Recibió', p.usuario_devolucion || '—'], ['Observaciones', p.observaciones || '—']);
     let y = 36; doc.setFontSize(10);
-    rows.forEach(([k, v]) => { doc.setFont('helvetica', 'bold'); doc.text(k + ':', 12, y); doc.setFont('helvetica', 'normal'); const lines = doc.splitTextToSize(String(v), 110); doc.text(lines, 46, y); y += 5.6 * lines.length; });
-    const qr = QRService.toDataURL(p.folio, 220); if (qr) { doc.addImage(qr, 'PNG', 168, 34, 36, 36); doc.setFontSize(8); doc.text('Folio en QR', 186, 74, { align: 'center' }); }
+    rows.forEach(([k, v]) => { doc.setFont('helvetica', 'bold'); doc.text(k + ':', 12, y); doc.setFont('helvetica', 'normal'); const lines = doc.splitTextToSize(String(v), 108); doc.text(lines, 46, y); y += 5.6 * lines.length; });
+    const bc = BarcodeService.toImage(p.folio, { height: 70, fontSize: 18 }); if (bc) { const w = 52, h = w * bc.h / bc.w; doc.addImage(bc.data, 'PNG', 156, 34, w, h); doc.setFontSize(8); doc.text('Código de barras del folio', 182, 36 + h, { align: 'center' }); }
     y = Math.max(y + 4, 80);
     this.addPhoto(doc, p.foto_salida_data, 12, y, 92, 69, 'Foto de salida');
     if (p.fecha_devolucion) this.addPhoto(doc, p.foto_llegada_data, 112, y, 92, 69, 'Foto de llegada');
@@ -1595,18 +1759,17 @@ const PdfService = {
     toast(`Se descargó comprobante_${p.folio}.pdf`, 'success', 'PDF generado');
   },
   etiqueta(e) {
-    const qr = QRService.toDataURL(e.codigo_qr, 400);
-    if (!this.ok() || !qr) { printHTML(etiquetaHTML(e, qr)); return; }
+    const bc = BarcodeService.toImage(e.codigo_qr, { height: 80, fontSize: 0, displayValue: false });
+    if (!this.ok() || !bc) { printHTML(etiquetaHTML(e, bc && bc.data)); Api.bitacora.evento('ETIQUETA', `${e.codigo_qr} impresa`); return; }
     const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'mm', format: [80, 45], orientation: 'landscape' });
     doc.setDrawColor(11, 37, 69); doc.setLineWidth(.6); doc.roundedRect(2, 2, 76, 41, 3, 3);
-    doc.addImage(qr, 'PNG', 5, 5, 35, 35);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(11, 37, 69); doc.text(e.codigo_qr, 43, 13);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(40); doc.text(doc.splitTextToSize(e.nombre, 33), 43, 19);
-    doc.text(doc.splitTextToSize(e.laboratorio, 33), 43, 30);
-    doc.setFontSize(6.5); doc.setTextColor(19, 167, 106); doc.text('PrestaLab · DTIC UTTEC', 43, 39);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.setTextColor(11, 37, 69); doc.text(e.codigo_qr, 40, 12, { align: 'center' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(40); doc.text(doc.splitTextToSize(`${e.nombre} · ${e.laboratorio}`, 70), 40, 17, { align: 'center' });
+    const w = 64, h = Math.min(14, w * bc.h / bc.w); doc.addImage(bc.data, 'PNG', 8, 23, w, h);
+    doc.setFontSize(6.5); doc.setTextColor(19, 167, 106); doc.text('PrestaLab · DTIC UTTEC', 40, 41, { align: 'center' });
     doc.save(`etiqueta_${e.codigo_qr}.pdf`);
-    Api.bitacora.evento('ETIQUETA_QR', `${e.codigo_qr} · ${e.nombre}`);
-    toast(`Se descargó etiqueta_${e.codigo_qr}.pdf`, 'success', 'Etiqueta QR');
+    Api.bitacora.evento('ETIQUETA', `${e.codigo_qr} · ${e.nombre}`);
+    toast(`Se descargó etiqueta_${e.codigo_qr}.pdf`, 'success', 'Etiqueta');
   },
   reporte(r, charts) {
     if (!this.ok() || typeof new window.jspdf.jsPDF().autoTable !== 'function') { toast('jsPDF/AutoTable no disponible; se abrirá la impresión del navegador.', 'info'); printHTML($('#repContenido') ? $('#repContenido').innerHTML : ''); return; }
@@ -1630,10 +1793,12 @@ const PdfService = {
     toast('Reporte PDF descargado.', 'success', 'Reportes');
   }
 };
-function etiquetaHTML(e, qr) {
-  return `<div class="d-inline-flex align-items-center gap-3 border border-2 rounded-4 p-3" style="border-color:#0b2545!important">
-    <div class="qr-box">${qr ? `<img src="${esc(qr)}" width="150" height="150" alt="QR ${esc(e.codigo_qr)}">` : `<div class="qr-fallback">${esc(e.codigo_qr)}</div>`}</div>
-    <div><div class="fs-3 fw-bold text-navy">${esc(e.codigo_qr)}</div><div class="fw-semibold">${esc(e.nombre)}</div><div class="small text-muted">${esc(e.marca)} ${esc(e.modelo)} · Serie ${esc(e.num_serie || '—')}</div><div class="small text-muted">${esc(e.laboratorio)}</div><div class="small text-success fw-semibold mt-1">PrestaLab · DTIC UTTEC</div></div>
+function etiquetaHTML(e, bc) {
+  return `<div class="d-inline-block text-center border border-2 rounded-4 p-3" style="border-color:#0b2545!important;min-width:300px">
+    <div class="fs-2 fw-bold text-navy font-monospace">${esc(e.codigo_qr)}</div>
+    <div class="fw-semibold">${esc(e.nombre)}</div><div class="small text-muted">${esc(e.marca)} ${esc(e.modelo)} · Serie ${esc(e.num_serie || '—')} · ${esc(e.laboratorio)}</div>
+    <div class="code-box d-inline-block mt-2">${bc ? `<img src="${esc(bc)}" alt="Código de barras ${esc(e.codigo_qr)}" style="max-width:260px">` : `<div class="code-fallback">${esc(e.codigo_qr)}</div>`}</div>
+    <div class="small text-success fw-semibold mt-1">PrestaLab · DTIC UTTEC</div>
   </div>`;
 }
 
@@ -1765,6 +1930,11 @@ const App = {
     $('#btnLock').onclick = () => this.lock(true);
     $('#btnNotifPerm').onclick = () => NotifyService.pedirPermiso();
     $('#btnNotif').onclick = () => { location.hash = '#/prestamos?estatus=vencido'; };
+    // Búsqueda rápida de equipo: Ctrl + K (⌘ + K en Mac)
+    document.addEventListener('keydown', ev => {
+      if (!this.session || !(ev.ctrlKey || ev.metaKey) || ev.key.toLowerCase() !== 'k' || document.querySelector('.modal.show')) return;
+      ev.preventDefault(); this.buscarEquipo();
+    });
     $('#navMenu').addEventListener('click', ev => { if (ev.target.closest('a.nav-link') && window.bootstrap) { const oc = bootstrap.Offcanvas.getInstance($('#sidebar')); if (oc) oc.hide(); } });
   },
   showApp(fromLogin = true, restoreHash = null) {
@@ -1786,6 +1956,10 @@ const App = {
       if (!items.length) return '';
       return `<div class="nav-section">${esc(g.sec)}</div>` + items.map(k => `<a class="nav-link" href="#/${k}" data-route="${k}"><i class="bi ${ROUTES[k].icon}"></i><span>${esc(ROUTES[k].title)}</span>${k === 'prestamos' ? '<span class="badge bg-danger ms-auto d-none" id="navVencidos">0</span>' : ''}</a>`).join('');
     }).join('');
+  },
+  async buscarEquipo() {
+    const c = await EquipoPicker.open({ title: 'Buscar equipo', hint: 'Búsqueda rápida (Ctrl + K). Elige un equipo para ver sus acciones.' });
+    if (c) EquipoUI.quick(c);
   },
   parseHash() { const h = location.hash.replace(/^#\/?/, ''); const [name, qs] = h.split('?'); return { name: name || 'tablero', params: Object.fromEntries(new URLSearchParams(qs || '')) }; },
   go(hash) { if (location.hash === hash) this.navigate(); else location.hash = hash; },
@@ -1863,10 +2037,10 @@ function solFormFields(s = {}, pre = '') {
 
 const EquipoUI = {
   async quick(code) {
-    let e; try { e = await Api.equipos.porQR(code); } catch (err) { apiError(err, 'Escáner QR'); return; }
+    let e; try { e = await Api.equipos.porCodigo(code); } catch (err) { apiError(err, 'Buscar equipo'); return; }
     const rol = App.rol(); const canOp = can('prestamo.registrar', rol); const pa = e.prestamo_activo;
     const ref = openModal({
-      title: `<i class="bi bi-qr-code me-2"></i>${esc(e.codigo_qr)}`,
+      title: `<i class="bi bi-upc me-2"></i>${esc(e.codigo_qr)}`,
       body: `${equipoMini(e)}${pa ? `<div class="mt-3">${alertBox(pa.estatus === 'vencido' ? 'danger' : 'info', `Préstamo <strong>${esc(pa.folio)}</strong> con ${esc(pa.solicitante.nombre)} · límite ${esc(fmtFH(pa.fecha_limite))} (${esc(fmtRel(pa.fecha_limite))})`)}</div>` : ''}${e.estado === 'mantenimiento' ? `<div class="mt-3">${alertBox('warning', 'El equipo está en Mantenimiento: no se puede prestar hasta que el Administrador lo marque como Disponible.')}</div>` : ''}${e.estado === 'baja' ? `<div class="mt-3">${alertBox('secondary', 'El equipo fue dado de baja.')}</div>` : ''}`,
       footer: `<button class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-outline-primary" id="qHist"><i class="bi bi-clock-history me-1"></i>Historial</button>${canOp && e.estado === 'disponible' ? '<button class="btn btn-success" id="qPrest"><i class="bi bi-box-arrow-up-right me-1"></i>Prestar</button>' : ''}${canOp && pa ? '<button class="btn btn-primary" id="qDev"><i class="bi bi-box-arrow-in-down-left me-1"></i>Recibir devolución</button>' : ''}`
     });
@@ -1890,14 +2064,15 @@ const EquipoUI = {
   },
   etiqueta(e) {
     const ref = openModal({
-      title: `<i class="bi bi-qr-code me-2"></i>Etiqueta QR · ${esc(e.codigo_qr)}`,
-      body: `<div class="text-center"><div class="d-inline-flex align-items-center gap-3 border border-2 rounded-4 p-3 text-start" style="border-color:#0b2545!important"><div class="qr-box" id="etqQr"></div><div><div class="fs-3 fw-bold text-navy">${esc(e.codigo_qr)}</div><div class="fw-semibold">${esc(e.nombre)}</div><div class="small text-muted">${esc(e.marca)} ${esc(e.modelo)}</div><div class="small text-muted">${esc(e.laboratorio)}</div><div class="small text-success fw-semibold mt-1">PrestaLab · DTIC UTTEC</div></div></div><p class="small text-muted mt-3 mb-0">Imprime la etiqueta y pégala en el equipo. El contenido del QR es el código único <code>${esc(e.codigo_qr)}</code>.</p></div>`,
+      title: `<i class="bi bi-upc me-2"></i>Etiqueta · ${esc(e.codigo_qr)}`,
+      body: `<div class="text-center"><div class="d-inline-block text-center border border-2 rounded-4 p-3" style="border-color:#0b2545!important;min-width:300px"><div class="fs-2 fw-bold text-navy font-monospace">${esc(e.codigo_qr)}</div><div class="fw-semibold">${esc(e.nombre)}</div><div class="small text-muted">${esc(e.marca)} ${esc(e.modelo)} · ${esc(e.laboratorio)}</div><div class="code-box d-inline-block mt-2" id="etqBc"></div><div class="small text-success fw-semibold mt-1">PrestaLab · DTIC UTTEC</div></div>
+        <p class="small text-muted mt-3 mb-0">Pega la etiqueta en el equipo. El código grande se lee a simple vista para teclearlo o buscarlo; el código de barras (CODE128) contiene <code>${esc(e.codigo_qr)}</code> y sirve con un lector USB, que lo "escribe" y presiona Enter en el buscador.</p></div>`,
       footer: '<button class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-outline-secondary" id="etqPng"><i class="bi bi-image me-1"></i>PNG</button><button class="btn btn-outline-primary" id="etqPrint"><i class="bi bi-printer me-1"></i>Imprimir</button><button class="btn btn-success" id="etqPdf"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>'
     });
-    QRService.render($('#etqQr', ref.el), e.codigo_qr, 150);
-    $('#etqPrint', ref.el).onclick = () => { printHTML(etiquetaHTML(e, QRService.toDataURL(e.codigo_qr, 300))); Api.bitacora.evento('ETIQUETA_QR', `${e.codigo_qr} impresa`); };
+    BarcodeService.render($('#etqBc', ref.el), e.codigo_qr, { height: 60, displayValue: false });
+    $('#etqPrint', ref.el).onclick = () => { const bc = BarcodeService.toImage(e.codigo_qr, { displayValue: false }); printHTML(etiquetaHTML(e, bc && bc.data)); Api.bitacora.evento('ETIQUETA', `${e.codigo_qr} impresa`); };
     $('#etqPdf', ref.el).onclick = () => PdfService.etiqueta(e);
-    $('#etqPng', ref.el).onclick = () => { const d = QRService.toDataURL(e.codigo_qr, 600); if (!d) { toast('La librería de QR no está disponible.', 'danger'); return; } const a = document.createElement('a'); a.href = d; a.download = `qr_${e.codigo_qr}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+    $('#etqPng', ref.el).onclick = () => { const bc = BarcodeService.toImage(e.codigo_qr); if (!bc) { toast('La librería de código de barras no está disponible.', 'danger'); return; } const a = document.createElement('a'); a.href = bc.data; a.download = `codigo_${e.codigo_qr}.png`; document.body.appendChild(a); a.click(); a.remove(); };
   },
   sugerirCodigo(cat, equipos) {
     if (!cat) return '';
@@ -1912,19 +2087,19 @@ const EquipoUI = {
       title: `<i class="bi bi-${edit ? 'pencil-square' : 'plus-circle'} me-2"></i>${edit ? 'Editar equipo ' + esc(eq.codigo_qr) : 'Alta de equipo'}`, size: 'lg',
       body: `<form id="eqForm" novalidate><div class="row g-3"><div class="col-md-8"><div class="row g-2">
         <div class="col-sm-6"><label class="form-label small" for="efCat">Categoría *</label><select id="efCat" name="categoria_id" class="form-select" required><option value="">Selecciona…</option>${cats.map(c => `<option value="${c.id}" ${c.id === eq.categoria_id ? 'selected' : ''}>${esc(c.nombre)} (${esc(c.prefijo)})</option>`).join('')}</select><div class="invalid-feedback">Selecciona la categoría.</div></div>
-        <div class="col-sm-6"><label class="form-label small" for="efCod">Código QR (único) *</label><div class="input-group"><input id="efCod" name="codigo_qr" class="form-control text-uppercase" required minlength="3" maxlength="20" pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*" value="${esc(eq.codigo_qr || '')}" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="efSug" title="Sugerir siguiente código"><i class="bi bi-magic"></i></button><div class="invalid-feedback">Letras, números y guiones (ej. PRY-017).</div></div></div>
+        <div class="col-sm-6"><label class="form-label small" for="efCod">Código del equipo (único) *</label><div class="input-group"><input id="efCod" name="codigo_qr" class="form-control text-uppercase" required minlength="3" maxlength="20" pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*" value="${esc(eq.codigo_qr || '')}" autocomplete="off"><button type="button" class="btn btn-outline-secondary" id="efSug" title="Sugerir siguiente código"><i class="bi bi-magic"></i></button><div class="invalid-feedback">Letras, números y guiones (ej. PRY-017).</div></div></div>
         <div class="col-12"><label class="form-label small" for="efNom">Nombre del equipo *</label><input id="efNom" name="nombre" class="form-control" required minlength="3" maxlength="80" value="${esc(eq.nombre || '')}" placeholder="Ej. Proyector Epson PowerLite X49"><div class="invalid-feedback">Escribe el nombre (mínimo 3 caracteres).</div></div>
         <div class="col-sm-6"><label class="form-label small" for="efMarca">Marca *</label><input id="efMarca" name="marca" class="form-control" required maxlength="40" value="${esc(eq.marca || '')}"><div class="invalid-feedback">La marca es obligatoria.</div></div>
         <div class="col-sm-6"><label class="form-label small" for="efMod">Modelo *</label><input id="efMod" name="modelo" class="form-control" required maxlength="60" value="${esc(eq.modelo || '')}"><div class="invalid-feedback">El modelo es obligatorio.</div></div>
         <div class="col-sm-6"><label class="form-label small" for="efSerie">Número de serie</label><input id="efSerie" name="num_serie" class="form-control text-uppercase" maxlength="40" value="${esc(eq.num_serie || '')}"></div>
         <div class="col-sm-6"><label class="form-label small" for="efLab">Laboratorio base *</label><select id="efLab" name="laboratorio_id" class="form-select" required><option value="">Selecciona…</option>${labs.map(l => `<option value="${l.id}" ${l.id === eq.laboratorio_id ? 'selected' : ''}>${esc(l.nombre)}</option>`).join('')}</select><div class="invalid-feedback">Selecciona el laboratorio.</div></div>
         <div class="col-sm-6"><label class="form-label small" for="efEst">Estado</label><select id="efEst" name="estado" class="form-select" ${eq.estado === 'prestado' ? 'disabled' : ''}>${estados.map(([v, l]) => `<option value="${v}" ${v === (eq.estado || 'disponible') ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      </div></div><div class="col-md-4 text-center"><div class="small text-muted mb-1">Vista previa del QR</div><div id="efQr" class="qr-box d-inline-block"></div><div class="small text-muted mt-2">Al guardar podrás imprimir la etiqueta desde el inventario.</div></div></div></form>`,
+      </div></div><div class="col-md-4 text-center"><div class="small text-muted mb-1">Vista previa de la etiqueta</div><div id="efBc" class="code-box d-inline-block"></div><div class="small text-muted mt-2">Al guardar podrás imprimir la etiqueta desde el inventario.</div></div></div></form>`,
       footer: `<button class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" type="submit" form="eqForm" id="efSave"><i class="bi bi-save me-1"></i>Guardar</button>`
     });
     const f = $('#eqForm', ref.el), cod = $('#efCod', ref.el), cat = $('#efCat', ref.el);
     let auto = !edit;
-    const prev = debounce(() => { const v = normCode(cod.value); if (v.length >= 3) QRService.render($('#efQr', ref.el), v, 140); else $('#efQr', ref.el).innerHTML = '<div class="qr-fallback text-muted small">Sin código</div>'; }, 250);
+    const prev = debounce(() => { const v = normCode(cod.value); if (v.length >= 3) BarcodeService.render($('#efBc', ref.el), v, { height: 50, fontSize: 14 }); else $('#efBc', ref.el).innerHTML = '<div class="code-fallback text-muted small">Sin código</div>'; }, 250);
     const sugerir = () => { const c = ctx.cats.find(x => x.id === Number(cat.value)); if (c) { cod.value = this.sugerirCodigo(c, ctx.equipos); prev(); } };
     cod.addEventListener('input', () => { auto = false; prev(); });
     cat.addEventListener('change', () => { if (auto) sugerir(); });
@@ -1953,7 +2128,7 @@ const Views = {
     const filas = r.activos.map(p => { const cls = p.estatus === 'vencido' ? 'row-vencido' : (p.minutos_restantes <= CONFIG.POR_VENCER_MIN ? 'row-por-vencer' : ''); return `<tr class="${cls}" data-id="${p.id}" role="button"><td class="fw-semibold">${esc(p.folio)}</td><td>${esc(p.equipo.codigo_qr)}<div class="small text-muted">${esc(p.equipo.nombre)}</div></td><td>${esc(p.solicitante.nombre)}<div class="small text-muted">${esc(p.solicitante.clave)}</div></td><td class="small d-none d-md-table-cell">${esc(p.lugar_uso)}</td><td class="small">${esc(fmtH(p.fecha_limite))}<div class="${p.estatus === 'vencido' ? 'text-danger fw-semibold' : 'text-muted'}">${esc(fmtRel(p.fecha_limite))}</div></td><td>${badgeP(p.estatus)}</td><td class="text-end">${canOp ? `<button class="btn btn-sm btn-outline-primary" data-dev="${esc(p.equipo.codigo_qr)}" title="Registrar devolución"><i class="bi bi-box-arrow-in-down-left"></i></button>` : ''}</td></tr>`; }).join('');
     const recientes = r.recientes.map(p => { const dev = !!p.fecha_devolucion; return `<li class="list-group-item d-flex gap-2 align-items-start px-0"><i class="bi ${dev ? 'bi-box-arrow-in-down-left text-success' : 'bi-box-arrow-up-right text-primary'} mt-1"></i><div class="small flex-grow-1"><strong>${esc(p.equipo.codigo_qr)}</strong> ${dev ? 'devuelto por' : 'prestado a'} ${esc(p.solicitante.nombre)}<div class="text-muted">${esc(p.folio)} · ${esc(fmtRel(dev ? p.fecha_devolucion : p.fecha_salida))}</div></div>${badgeP(p.estatus)}</li>`; }).join('');
     root.innerHTML = `
-      ${pageHeader(`Hola, ${esc(u.nombre.split(' ').slice(0, 2).join(' '))}`, `Resumen al ${esc(fmtFH(r.generado))} · ${esc(ROLES[rol].label)}`, `${canOp ? '<a class="btn btn-success" href="#/prestamo"><i class="bi bi-box-arrow-up-right me-1"></i>Nuevo préstamo</a><a class="btn btn-primary" href="#/devolucion"><i class="bi bi-box-arrow-in-down-left me-1"></i>Devolución</a>' : ''}<button class="btn btn-outline-primary" id="dScan"><i class="bi bi-qr-code-scan me-1"></i>Escanear QR</button>`)}
+      ${pageHeader(`Hola, ${esc(u.nombre.split(' ').slice(0, 2).join(' '))}`, `Resumen al ${esc(fmtFH(r.generado))} · ${esc(ROLES[rol].label)}`, `${canOp ? '<a class="btn btn-success" href="#/prestamo"><i class="bi bi-box-arrow-up-right me-1"></i>Nuevo préstamo</a><a class="btn btn-primary" href="#/devolucion"><i class="bi bi-box-arrow-in-down-left me-1"></i>Devolución</a>' : ''}<button class="btn btn-outline-primary" id="dScan" title="Ctrl + K"><i class="bi bi-search me-1"></i>Buscar equipo <kbd class="k ms-1">Ctrl K</kbd></button>`)}
       ${r.prestamos.vencidos ? `<div class="mb-3">${alertBox('danger', `<strong>${r.prestamos.vencidos} préstamo(s) vencido(s).</strong> Se resaltan en rojo; contacta al solicitante y registra la devolución. <a href="#/prestamos?estatus=vencido" class="alert-link">Ver vencidos</a>`, 'bi-alarm-fill')}</div>` : ''}
       <section class="row g-3 mb-3" aria-label="Contadores">
         ${stat('Disponibles', r.equipos.disponible, 'bi-check2-circle', 'green', '#/equipos?estado=disponible', `${r.equipos.total - r.equipos.baja} equipos activos`)}
@@ -1979,24 +2154,24 @@ const Views = {
       const b = ev.target.closest('[data-dev]'); if (b) { ev.stopPropagation(); App.go('#/devolucion?equipo=' + encodeURIComponent(b.dataset.dev)); return; }
       const tr = ev.target.closest('tr[data-id]'); if (tr) PrestamoUI.detalle(Number(tr.dataset.id));
     });
-    $('#dScan').onclick = async () => { const eqs = await Api.equipos.list({}).catch(() => []); const code = await QRService.scan(eqs); if (code) EquipoUI.quick(code); };
+    $('#dScan').onclick = () => App.buscarEquipo();
     const t = setInterval(() => { if (document.visibilityState === 'visible' && $('#tbAct')) App.navigate(); }, 120000);
     App.onLeave(() => clearInterval(t));
   },
 
   /* ------------------------------ 04 PRÉSTAMO ------------------------------ */
   async prestamo(root, params) {
-    const [lugares, disponibles, solicitantes] = await Promise.all([Api.catalogos.list('lugares', { activo: 1 }), Api.equipos.list({ estado: 'disponible' }), Api.solicitantes.list({})]);
+    const [lugares, disponibles, solicitantes, estacion] = await Promise.all([Api.catalogos.list('lugares', { activo: 1 }), Api.equipos.list({ estado: 'disponible' }), Api.solicitantes.list({}), Api.config.estacion()]);
     const st = { equipo: null, solicitante: null, foto: null, t0: Date.now() };
     const defLim = new Date(Date.now() + 2 * 3600e3); defLim.setMinutes(Math.ceil(defLim.getMinutes() / 5) * 5, 0, 0);
     root.innerHTML = `
-      ${pageHeader('Registrar préstamo', 'Escanear QR → solicitante → foto → GPS y lugar → hora límite → guardar. Meta: menos de 1 minuto.', `<span class="badge rounded-pill text-bg-light border fs-6 align-self-center" id="pTimer" title="Tiempo de captura"><i class="bi bi-stopwatch me-1"></i>00:00</span>`)}
+      ${pageHeader('Registrar préstamo', 'Identificar equipo → solicitante → foto → ubicación y lugar → hora límite → guardar. Meta: menos de 1 minuto.', `<span class="badge rounded-pill text-bg-light border fs-6 align-self-center" id="pTimer" title="Tiempo de captura"><i class="bi bi-stopwatch me-1"></i>00:00</span>`)}
       <div class="row g-3">
         <div class="col-lg-8 d-flex flex-column gap-3">
-          <section class="card step-card ready" id="s1"><div class="card-header"><span class="step-num">1</span>Escanear QR del equipo</div><div class="card-body">
-            <form id="fEq" class="row g-2" novalidate><div class="col-sm"><label class="visually-hidden" for="pEq">Código del equipo</label><input id="pEq" class="form-control text-uppercase" list="dlEq" placeholder="Código QR (ej. PRY-014)" required minlength="3" maxlength="30" autocomplete="off"></div>
-              <div class="col-sm-auto d-flex gap-2"><button type="button" class="btn btn-primary flex-fill" id="pScan"><i class="bi bi-qr-code-scan me-1"></i>Escanear</button><button type="submit" class="btn btn-outline-primary flex-fill"><i class="bi bi-search me-1"></i>Validar</button></div></form>
-            <datalist id="dlEq">${disponibles.map(e => `<option value="${esc(e.codigo_qr)}">${esc(e.nombre)}</option>`).join('')}</datalist>
+          <section class="card step-card ready" id="s1"><div class="card-header"><span class="step-num">1</span>Identificar equipo</div><div class="card-body">
+            <form id="fEq" class="row g-2" novalidate><div class="col-sm"><div class="ac-wrap"><label class="visually-hidden" for="pEq">Código, nombre, marca o serie del equipo</label><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-upc-scan"></i></span><input id="pEq" class="form-control text-uppercase" placeholder="Escribe código, nombre o serie… (o usa el lector USB)" required minlength="2" maxlength="40" autocomplete="off"></div></div></div>
+              <div class="col-sm-auto d-flex gap-2"><button type="button" class="btn btn-primary flex-fill" id="pPick"><i class="bi bi-grid-3x3-gap me-1"></i>Ver equipos</button><button type="submit" class="btn btn-outline-primary flex-fill"><i class="bi bi-check2 me-1"></i>Validar</button></div></form>
+            <div class="small text-muted mt-1"><kbd class="k">↑</kbd> <kbd class="k">↓</kbd> para moverte, <kbd class="k">Enter</kbd> para elegir.</div>
             <div id="pEqInfo" class="mt-3"><div class="small text-muted"><i class="bi bi-info-circle me-1"></i>${disponibles.length} equipo(s) disponibles. Solo se prestan equipos en estado Disponible.</div></div>
           </div></section>
           <section class="card step-card" id="s2"><div class="card-header"><span class="step-num">2</span>Solicitante</div><div class="card-body">
@@ -2009,7 +2184,7 @@ const Views = {
             <div class="col-sm-6"><button type="button" class="btn btn-primary w-100 mb-3" id="pFotoBtn"><i class="bi bi-camera-fill me-1"></i>Tomar foto de salida</button>
               <label for="pObs" class="form-label small">Observaciones de salida (opcional)</label><textarea id="pObs" class="form-control" rows="3" maxlength="300" placeholder="Ej. se entrega con cable HDMI y control remoto"></textarea></div>
           </div></div></section>
-          <section class="card step-card" id="s4"><div class="card-header"><span class="step-num">4</span>Ubicación GPS y lugar de uso</div><div class="card-body">
+          <section class="card step-card" id="s4"><div class="card-header"><span class="step-num">4</span>Ubicación y lugar de uso</div><div class="card-body">
             <div id="pGeo"></div>
             <label class="form-label mt-3 small" for="pLugar">Lugar donde se usará (aula, laboratorio o edificio) *</label>
             <select id="pLugar" class="form-select" required><option value="">Selecciona…</option>${lugares.map(l => `<option value="${l.id}">${esc(l.nombre)}${l.edificio ? ' · ' + esc(l.edificio) : ''}</option>`).join('')}</select><div class="invalid-feedback">Selecciona el lugar de uso.</div>
@@ -2022,9 +2197,9 @@ const Views = {
         </div>
         <div class="col-lg-4"><aside class="card sticky-lg-top" style="top:76px"><div class="card-header"><i class="bi bi-receipt me-2"></i>Resumen del préstamo</div><div class="card-body"><ul class="list-unstyled check-list mb-0" id="pResumen"></ul></div>
           <div class="card-footer bg-white"><button class="btn btn-success w-100 btn-lg" id="pSave"><i class="bi bi-save me-1"></i>Guardar préstamo</button><button class="btn btn-link w-100 btn-sm mt-1 text-muted" id="pReset">Limpiar formulario</button>
-          <p class="small text-muted mb-0 mt-2"><i class="bi bi-cloud-arrow-up me-1"></i>Se envía <code>POST /prestamos</code> con la foto en Base64 y las coordenadas.</p></div></aside></div>
+          <p class="small text-muted mb-0 mt-2"><i class="bi bi-cloud-arrow-up me-1"></i>Se envía <code>POST /prestamos</code> con la foto en Base64 y las coordenadas de la estación.</p></div></aside></div>
       </div>`;
-    const geo = geoWidget($('#pGeo'), () => resumen());
+    const geo = ubicacionWidget($('#pGeo'), estacion, () => resumen());
     const lugar = $('#pLugar'), lim = $('#pLim');
     const resumen = () => {
       const limD = new Date(lim.value); const limOk = lim.value && !isNaN(limD) && limD > new Date();
@@ -2032,7 +2207,7 @@ const Views = {
         [!!st.equipo, 'Equipo', st.equipo ? `${st.equipo.codigo_qr} · ${st.equipo.nombre}` : 'Pendiente'],
         [!!st.solicitante, 'Solicitante', st.solicitante ? `${st.solicitante.nombre} (${st.solicitante.clave})` : 'Pendiente'],
         [!!st.foto, 'Foto de salida', st.foto ? 'Capturada' : 'Pendiente'],
-        [!!geo.value, 'GPS', geo.value ? coordsText(geo.value) : 'Pendiente'],
+        [!!geo.value, 'Ubicación', geo.value ? coordsText(geo.value) : 'Pendiente'],
         [!!lugar.value, 'Lugar de uso', lugar.value ? lugar.options[lugar.selectedIndex].text : 'Pendiente'],
         [limOk, 'Hora límite', limOk ? `${fmtFH(limD.toISOString())} (${fmtRel(limD.toISOString())})` : 'Debe ser futura']
       ];
@@ -2045,9 +2220,9 @@ const Views = {
 
     const loadEquipo = async raw => {
       const code = normCode(raw); if (!code) return;
-      const box = $('#pEqInfo'); box.innerHTML = spinnerSm(`GET /equipos/qr/${code}`); st.equipo = null; resumen();
+      const box = $('#pEqInfo'); box.innerHTML = spinnerSm(`GET /equipos/codigo/${code}`); st.equipo = null; resumen();
       try {
-        const e = await Api.equipos.porQR(code); $('#pEq').value = e.codigo_qr;
+        const e = await Api.equipos.porCodigo(code); $('#pEq').value = e.codigo_qr;
         if (e.estado !== 'disponible') {
           box.innerHTML = alertBox('danger', `<strong>${esc(e.codigo_qr)} · ${esc(e.nombre)}</strong> está en estado <strong>${esc(EST_EQ[e.estado][0])}</strong>. Solo se prestan equipos Disponibles.${e.prestamo_activo ? `<br>Préstamo activo ${esc(e.prestamo_activo.folio)} con ${esc(e.prestamo_activo.solicitante.nombre)}, límite ${esc(fmtFH(e.prestamo_activo.fecha_limite))}.` : ''}${e.estado === 'mantenimiento' ? '<br>El Administrador debe marcarlo como Disponible después de revisarlo.' : ''}`, 'bi-slash-circle');
         } else { st.equipo = e; box.innerHTML = equipoMini(e); $('#pSol').focus(); }
@@ -2072,8 +2247,8 @@ const Views = {
       resumen();
     };
     $('#fEq').addEventListener('submit', ev => { ev.preventDefault(); if (validar(ev.currentTarget)) loadEquipo($('#pEq').value); });
-    $('#pEq').addEventListener('change', ev => { if (ev.target.value.length >= 3) loadEquipo(ev.target.value); });
-    $('#pScan').onclick = async () => { const c = await QRService.scan(disponibles); if (c) { $('#pEq').value = c; loadEquipo(c); } };
+    equipoAutocomplete($('#pEq'), { estados: ['disponible'], onSelect: c => loadEquipo(c) });
+    $('#pPick').onclick = async () => { const c = await EquipoPicker.open({ title: 'Elegir equipo para préstamo', estados: ['disponible'], hint: 'Solo se pueden prestar equipos Disponibles.' }); if (c) { $('#pEq').value = c; loadEquipo(c); } };
     $('#fSol').addEventListener('submit', ev => { ev.preventDefault(); if (validar(ev.currentTarget)) loadSol($('#pSol').value); });
     $('#pSol').addEventListener('change', ev => { if (ev.target.value.length >= 4) loadSol(ev.target.value); });
     $('#pFotoBtn').onclick = async () => { const d = await CameraService.capture('Foto de salida del equipo'); if (d) { st.foto = d; $('#pFotoBox').innerHTML = photoBox(d, 'Foto de salida'); $('#pFotoBtn').innerHTML = '<i class="bi bi-arrow-repeat me-1"></i>Repetir foto'; resumen(); } };
@@ -2089,13 +2264,13 @@ const Views = {
     $('#pReset').onclick = () => App.go('#/prestamo');
     $('#pSave').onclick = async ev => {
       const btn = ev.currentTarget; const faltan = [];
-      if (!st.equipo) faltan.push('equipo disponible'); if (!st.solicitante) faltan.push('solicitante'); if (!st.foto) faltan.push('foto de salida'); if (!geo.value) faltan.push('ubicación GPS');
+      if (!st.equipo) faltan.push('equipo disponible'); if (!st.solicitante) faltan.push('solicitante'); if (!st.foto) faltan.push('foto de salida'); if (!geo.value) faltan.push('ubicación');
       if (!lugar.value) { faltan.push('lugar de uso'); lugar.classList.add('is-invalid'); }
       const limD = new Date(lim.value); if (!lim.value || isNaN(limD) || limD <= new Date() || limD - Date.now() > 7 * 864e5) { faltan.push('hora límite válida'); lim.classList.add('is-invalid'); }
       if (faltan.length) { toast('Completa: ' + faltan.join(', ') + '.', 'warning', 'Faltan datos obligatorios'); return; }
       btnBusy(btn, true, 'Guardando…');
       try {
-        const p = await Api.prestamos.create({ equipo_id: st.equipo.id, solicitante_id: st.solicitante.id, foto_salida: st.foto, lat: geo.value.lat, lng: geo.value.lng, precision: geo.value.precision, ubicacion_simulada: geo.value.simulada, lugar_uso_id: Number(lugar.value), fecha_limite: limD.toISOString(), observaciones_salida: $('#pObs').value });
+        const p = await Api.prestamos.create({ equipo_id: st.equipo.id, solicitante_id: st.solicitante.id, foto_salida: st.foto, lat: geo.value.lat, lng: geo.value.lng, precision: geo.value.precision, ubicacion_origen: geo.value.origen, lugar_uso_id: Number(lugar.value), fecha_limite: limD.toISOString(), observaciones_salida: $('#pObs').value });
         const secs = Math.round((Date.now() - st.t0) / 1000);
         toast(`Folio ${p.folio} registrado en ${secs} s. ${p.equipo.codigo_qr} quedó en estado Prestado.`, 'success', 'Préstamo guardado');
         App.checkAlerts(); App.go('#/prestamo'); PrestamoUI.comprobante(p);
@@ -2107,15 +2282,14 @@ const Views = {
 
   /* ------------------------------ 05 DEVOLUCIÓN ------------------------------ */
   async devolucion(root, params) {
-    const activos = await Api.prestamos.list({ estatus: 'activo,vencido' });
+    const [activos, estacion] = await Promise.all([Api.prestamos.list({ estatus: 'activo,vencido' }), Api.config.estacion()]);
     const st = { prestamo: null, foto: null, t0: Date.now() };
     root.innerHTML = `
-      ${pageHeader('Registrar devolución', 'Escanear QR → foto de llegada junto a la de salida → estado → cerrar. Meta: menos de 45 segundos.', `<span class="badge rounded-pill text-bg-light border fs-6 align-self-center" id="dTimer"><i class="bi bi-stopwatch me-1"></i>00:00</span>`)}
+      ${pageHeader('Registrar devolución', 'Identificar equipo → foto de llegada junto a la de salida → estado → cerrar. Meta: menos de 45 segundos.', `<span class="badge rounded-pill text-bg-light border fs-6 align-self-center" id="dTimer"><i class="bi bi-stopwatch me-1"></i>00:00</span>`)}
       <div class="row g-3">
         <div class="col-lg-8 d-flex flex-column gap-3">
-          <section class="card step-card ready" id="d1"><div class="card-header"><span class="step-num">1</span>Escanear QR · abre el préstamo activo</div><div class="card-body">
-            <form id="fDEq" class="row g-2" novalidate><div class="col-sm"><label class="visually-hidden" for="dEq">Código del equipo</label><input id="dEq" class="form-control text-uppercase" list="dlAct" placeholder="Código QR del equipo prestado" required minlength="3" maxlength="30" autocomplete="off"></div><div class="col-sm-auto d-flex gap-2"><button type="button" class="btn btn-primary flex-fill" id="dScan"><i class="bi bi-qr-code-scan me-1"></i>Escanear</button><button type="submit" class="btn btn-outline-primary flex-fill"><i class="bi bi-search me-1"></i>Abrir</button></div></form>
-            <datalist id="dlAct">${activos.map(p => `<option value="${esc(p.equipo.codigo_qr)}">${esc(p.folio)} · ${esc(p.solicitante.nombre)}</option>`).join('')}</datalist>
+          <section class="card step-card ready" id="d1"><div class="card-header"><span class="step-num">1</span>Identificar equipo · abre el préstamo activo</div><div class="card-body">
+            <form id="fDEq" class="row g-2" novalidate><div class="col-sm"><div class="ac-wrap"><label class="visually-hidden" for="dEq">Código, nombre o serie del equipo prestado</label><div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-upc-scan"></i></span><input id="dEq" class="form-control text-uppercase" placeholder="Equipo prestado: código, nombre o serie… (o lector USB)" required minlength="2" maxlength="40" autocomplete="off"></div></div></div><div class="col-sm-auto d-flex gap-2"><button type="button" class="btn btn-primary flex-fill" id="dPick"><i class="bi bi-grid-3x3-gap me-1"></i>Ver prestados</button><button type="submit" class="btn btn-outline-primary flex-fill"><i class="bi bi-folder2-open me-1"></i>Abrir</button></div></form>
             <div class="mt-3"><div class="small text-muted mb-2">Préstamos abiertos (${activos.length}):</div><div class="d-flex flex-wrap gap-2" id="dChips">${activos.length ? activos.map(p => `<button type="button" class="btn btn-sm ${p.estatus === 'vencido' ? 'btn-outline-danger' : 'btn-outline-primary'} chip-btn" data-code="${esc(p.equipo.codigo_qr)}"><i class="bi ${p.estatus === 'vencido' ? 'bi-alarm' : 'bi-clock'} me-1"></i>${esc(p.equipo.codigo_qr)}</button>`).join('') : '<span class="small text-muted">No hay préstamos abiertos.</span>'}</div></div>
             <div id="dInfo" class="mt-3"></div>
           </div></section>
@@ -2134,10 +2308,10 @@ const Views = {
             <div class="mt-3" id="dGeo"></div>
           </div></section>
         </div>
-        <div class="col-lg-4"><aside class="card sticky-lg-top" style="top:76px"><div class="card-header"><i class="bi bi-journal-check me-2"></i>Préstamo a cerrar</div><div class="card-body" id="dResumen"><div class="empty-state py-3"><i class="bi bi-qr-code-scan"></i>Escanea el QR del equipo para abrir su préstamo activo.</div></div>
+        <div class="col-lg-4"><aside class="card sticky-lg-top" style="top:76px"><div class="card-header"><i class="bi bi-journal-check me-2"></i>Préstamo a cerrar</div><div class="card-body" id="dResumen"><div class="empty-state py-3"><i class="bi bi-upc-scan"></i>Identifica el equipo para abrir su préstamo activo.</div></div>
           <div class="card-footer bg-white"><button class="btn btn-success w-100 btn-lg" id="dSave" disabled><i class="bi bi-check2-circle me-1"></i>Confirmar devolución</button><p class="small text-muted mb-0 mt-2"><i class="bi bi-cloud-arrow-up me-1"></i>Se envía <code>PUT /prestamos/{id}/devolucion</code>.</p></div></aside></div>
       </div>`;
-    const geo = geoWidget($('#dGeo'), () => estado());
+    const geo = ubicacionWidget($('#dGeo'), estacion, () => estado());
     const timer = setInterval(() => { const s = Math.floor((Date.now() - st.t0) / 1000); const el = $('#dTimer'); if (el) { el.innerHTML = `<i class="bi bi-stopwatch me-1"></i>${pad(Math.floor(s / 60))}:${pad(s % 60)}`; el.className = `badge rounded-pill border fs-6 align-self-center ${s > 45 ? 'text-bg-warning' : 'text-bg-light'}`; } }, 1000);
     App.onLeave(() => clearInterval(timer));
     const estadoSel = () => { const r = $('input[name="dEstado"]:checked'); return r ? r.value : null; };
@@ -2156,10 +2330,10 @@ const Views = {
     };
     const open = async raw => {
       const code = normCode(raw); if (!code) return;
-      const box = $('#dInfo'); box.innerHTML = spinnerSm(`GET /equipos/qr/${code}`);
+      const box = $('#dInfo'); box.innerHTML = spinnerSm(`GET /equipos/codigo/${code}`);
       st.prestamo = null; st.foto = null; $('#dFotoS').innerHTML = photoBox(null); $('#dFotoL').innerHTML = photoBox(null); $('#dFotoBtn').disabled = true; estado();
       try {
-        const e = await Api.equipos.porQR(code); $('#dEq').value = e.codigo_qr;
+        const e = await Api.equipos.porCodigo(code); $('#dEq').value = e.codigo_qr;
         if (!e.prestamo_activo) {
           box.innerHTML = alertBox(e.estado === 'mantenimiento' ? 'warning' : 'danger', `<strong>${esc(e.codigo_qr)} · ${esc(e.nombre)}</strong> no tiene un préstamo activo (estado: ${esc(EST_EQ[e.estado][0])}).${e.estado === 'mantenimiento' ? ' Está en Mantenimiento y no se puede prestar.' : ''}`);
           $('#dResumen').innerHTML = '<div class="empty-state py-3"><i class="bi bi-slash-circle"></i>Sin préstamo para cerrar.</div>'; return;
@@ -2172,9 +2346,9 @@ const Views = {
       } catch (err) { box.innerHTML = alertBox('danger', esc(err.message)); }
     };
     $('#fDEq').addEventListener('submit', ev => { ev.preventDefault(); if (validar(ev.currentTarget)) open($('#dEq').value); });
-    $('#dEq').addEventListener('change', ev => { if (ev.target.value.length >= 3) open(ev.target.value); });
+    equipoAutocomplete($('#dEq'), { estados: ['prestado'], onSelect: c => open(c) });
     $('#dChips').addEventListener('click', ev => { const b = ev.target.closest('[data-code]'); if (b) { $('#dEq').value = b.dataset.code; open(b.dataset.code); } });
-    $('#dScan').onclick = async () => { const c = await QRService.scan(activos.map(p => ({ codigo_qr: p.equipo.codigo_qr, nombre: `${p.folio} · ${p.solicitante.nombre}` }))); if (c) { $('#dEq').value = c; open(c); } };
+    $('#dPick').onclick = async () => { const c = await EquipoPicker.open({ title: 'Elegir equipo a devolver', estados: ['prestado'], hint: 'Solo aparecen como seleccionables los equipos prestados.' }); if (c) { $('#dEq').value = c; open(c); } };
     $('#dFotoBtn').onclick = async () => { const d = await CameraService.capture('Foto de llegada del equipo'); if (d) { st.foto = d; $('#dFotoL').innerHTML = photoBox(d, 'Foto de llegada'); $('#dFotoBtn').innerHTML = '<i class="bi bi-arrow-repeat me-1"></i>Repetir foto de llegada'; estado(); } };
     $$('input[name="dEstado"]').forEach(r => r.addEventListener('change', () => {
       const dan = estadoSel() === 'danado'; const obs = $('#dObs');
@@ -2187,11 +2361,11 @@ const Views = {
       const btn = ev.currentTarget; const e = estadoSel(); const obs = $('#dObs').value.trim(); const faltan = [];
       if (!st.prestamo) faltan.push('préstamo activo'); if (!st.foto) faltan.push('foto de llegada'); if (!e) faltan.push('estado (bueno o con daño)');
       if (e === 'danado' && obs.length < 5) { faltan.push('descripción del daño'); $('#dObs').classList.add('is-invalid'); }
-      if (!geo.value) faltan.push('ubicación GPS');
+      if (!geo.value) faltan.push('ubicación');
       if (faltan.length) { toast('Completa: ' + faltan.join(', ') + '.', 'warning', 'Faltan datos obligatorios'); return; }
       btnBusy(btn, true, 'Cerrando…');
       try {
-        const p = await Api.prestamos.devolver(st.prestamo.id, { foto_llegada: st.foto, estado_llegada: e, observaciones: obs, lat: geo.value.lat, lng: geo.value.lng, precision: geo.value.precision, ubicacion_simulada: geo.value.simulada });
+        const p = await Api.prestamos.devolver(st.prestamo.id, { foto_llegada: st.foto, estado_llegada: e, observaciones: obs, lat: geo.value.lat, lng: geo.value.lng, precision: geo.value.precision, ubicacion_origen: geo.value.origen });
         const secs = Math.round((Date.now() - st.t0) / 1000);
         const tarde = p.estatus === 'devuelto_tarde';
         toast(`Folio ${p.folio} cerrado como "${EST_P[p.estatus][0]}" en ${secs} s. ${p.equipo.codigo_qr} → ${EST_EQ[p.equipo.estado][0]}.`, tarde || e === 'danado' ? 'warning' : 'success', 'Devolución registrada');
@@ -2241,9 +2415,9 @@ const Views = {
         <div class="col-6 col-md-2"><label class="visually-hidden" for="eqCat">Categoría</label><select id="eqCat" class="form-select form-select-sm"><option value="">Todas las categorías</option>${cats.map(c => `<option value="${c.id}" ${String(c.id) === f.categoria_id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}</select></div>
         <div class="col-6 col-md-2"><label class="visually-hidden" for="eqEst">Estado</label><select id="eqEst" class="form-select form-select-sm"><option value="">Activos (sin baja)</option>${Object.entries(EST_EQ).map(([k, v]) => `<option value="${k}" ${k === f.estado ? 'selected' : ''}>${v[0]}</option>`).join('')}<option value="__all">Todos (incluye baja)</option></select></div>
         <div class="col-md-3"><label class="visually-hidden" for="eqLab">Laboratorio</label><select id="eqLab" class="form-select form-select-sm"><option value="">Todos los laboratorios</option>${labs.map(l => `<option value="${l.id}" ${String(l.id) === f.laboratorio_id ? 'selected' : ''}>${esc(l.nombre)}</option>`).join('')}</select></div>
-        <div class="col-md-1 d-grid"><button class="btn btn-sm btn-outline-primary" id="eqScan" title="Buscar por QR"><i class="bi bi-qr-code-scan"></i></button></div>
+        <div class="col-md-1 d-grid"><button class="btn btn-sm btn-outline-primary" id="eqScan" title="Selector visual de equipos"><i class="bi bi-grid-3x3-gap"></i></button></div>
       </div></div>
-      <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Código QR</th><th>Equipo</th><th class="d-none d-md-table-cell">Marca / modelo</th><th class="d-none d-lg-table-cell">Serie</th><th class="d-none d-md-table-cell">Laboratorio</th><th>Estado</th><th class="text-center d-none d-sm-table-cell">Préstamos</th><th></th></tr></thead><tbody id="eqBody"></tbody></table></div>
+      <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Código</th><th>Equipo</th><th class="d-none d-md-table-cell">Marca / modelo</th><th class="d-none d-lg-table-cell">Serie</th><th class="d-none d-md-table-cell">Laboratorio</th><th>Estado</th><th class="text-center d-none d-sm-table-cell">Préstamos</th><th></th></tr></thead><tbody id="eqBody"></tbody></table></div>
       <div class="card-footer bg-white small text-muted" id="eqCount"></div></section>`;
     const render = () => {
       $('#eqBody').innerHTML = data.length ? data.map(e => `<tr>
@@ -2259,7 +2433,7 @@ const Views = {
           ${canOp && e.estado === 'disponible' ? `<button class="btn btn-sm btn-success" data-act="prestar" data-id="${e.id}" title="Prestar"><i class="bi bi-box-arrow-up-right"></i></button>` : ''}
           ${canOp && e.estado === 'prestado' ? `<button class="btn btn-sm btn-primary" data-act="recibir" data-id="${e.id}" title="Recibir devolución"><i class="bi bi-box-arrow-in-down-left"></i></button>` : ''}
           ${isAdmin ? `<div class="btn-group"><button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" title="Más acciones"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end shadow border-0">
-            <li><button class="dropdown-item" data-act="qr" data-id="${e.id}"><i class="bi bi-qr-code me-2"></i>Generar / imprimir QR</button></li>
+            <li><button class="dropdown-item" data-act="qr" data-id="${e.id}"><i class="bi bi-upc me-2"></i>Etiqueta con código de barras</button></li>
             <li><button class="dropdown-item" data-act="edit" data-id="${e.id}"><i class="bi bi-pencil me-2"></i>Editar</button></li>
             ${e.estado === 'disponible' ? `<li><button class="dropdown-item" data-act="mant" data-id="${e.id}"><i class="bi bi-tools me-2"></i>Enviar a mantenimiento</button></li>` : ''}
             ${e.estado === 'mantenimiento' ? `<li><button class="dropdown-item" data-act="disp" data-id="${e.id}"><i class="bi bi-check-circle me-2"></i>Marcar disponible</button></li>` : ''}
@@ -2279,7 +2453,7 @@ const Views = {
     $('#eqCat').onchange = ev => { f.categoria_id = ev.target.value; load(); };
     $('#eqEst').onchange = ev => { f.estado = ev.target.value; load(); };
     $('#eqLab').onchange = ev => { f.laboratorio_id = ev.target.value; load(); };
-    $('#eqScan').onclick = async () => { const c = await QRService.scan(data); if (c) EquipoUI.quick(c); };
+    $('#eqScan').onclick = () => App.buscarEquipo();
     const ctx = async () => ({ cats: await Api.catalogos.list('categorias'), labs: await Api.catalogos.list('laboratorios'), equipos: await Api.equipos.list({ incluir_baja: '1' }) });
     if (isAdmin) $('#eqNew').onclick = async ev => { btnBusy(ev.currentTarget, true, 'Cargando…'); try { EquipoUI.form(null, await ctx(), () => load()); } catch (e) { apiError(e); } finally { btnBusy(ev.currentTarget, false); } };
     $('#eqBody').addEventListener('click', async ev => {
@@ -2398,7 +2572,7 @@ const Views = {
   async usuarios(root) {
     let data = []; const me = App.user();
     root.innerHTML = `${pageHeader('Usuarios y roles', 'Personas que operan la app, su rol y su PIN. Baja lógica para conservar la trazabilidad.', '<button class="btn btn-success" id="uNew"><i class="bi bi-person-plus me-1"></i>Nuevo usuario</button>')}
-      <div class="row g-3 mb-3">${Object.entries(ROLES).map(([k, r]) => `<div class="col-md-4"><div class="card h-100"><div class="card-body small"><div class="mb-1">${badgeRol(k)}</div>${k === 'administrador' ? 'Control total: inventario, QR, usuarios, catálogos, reportes, respaldo y bitácora.' : k === 'laboratorista' ? 'Operación diaria: préstamos, devoluciones y alta de solicitantes.' : 'Solo lectura: tablero, equipos, historial y reportes.'}</div></div></div>`).join('')}</div>
+      <div class="row g-3 mb-3">${Object.entries(ROLES).map(([k, r]) => `<div class="col-md-4"><div class="card h-100"><div class="card-body small"><div class="mb-1">${badgeRol(k)}</div>${k === 'administrador' ? 'Control total: inventario y etiquetas, usuarios, catálogos, reportes, respaldo y bitácora.' : k === 'laboratorista' ? 'Operación diaria: préstamos, devoluciones y alta de solicitantes.' : 'Solo lectura: tablero, equipos, historial y reportes.'}</div></div></div>`).join('')}</div>
       <section class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th class="d-none d-md-table-cell">Último acceso</th><th class="text-center d-none d-sm-table-cell">Movimientos</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div></section>`;
     const render = () => {
       $('#uBody').innerHTML = data.map(u => `<tr class="${u.activo ? '' : 'opacity-50'}"><td><div class="d-flex align-items-center gap-2">${avatarHTML(u)}<div class="fw-semibold">${esc(u.nombre)}${u.id === me.id ? ' <span class="badge bg-light text-dark border">tú</span>' : ''}</div></div></td><td>${badgeRol(u.rol)}</td><td>${u.activo ? '<span class="badge text-bg-success">Activo</span>' : '<span class="badge text-bg-secondary">Baja</span>'}</td><td class="small d-none d-md-table-cell">${esc(u.ultimo_acceso ? fmtFH(u.ultimo_acceso) : 'Nunca')}</td><td class="text-center d-none d-sm-table-cell">${esc(u.movimientos)}</td>
@@ -2438,40 +2612,60 @@ const Views = {
 
   /* ------------------------------ 08 CATÁLOGOS ------------------------------ */
   async catalogos(root, params) {
-    const tabs = { laboratorios: ['Laboratorios', 'bi-building', 'Edificio'], categorias: ['Categorías', 'bi-tags', 'Prefijo QR'], lugares: ['Lugares de uso', 'bi-geo-alt', 'Edificio'] };
+    const tabs = { laboratorios: ['Laboratorios', 'bi-building', 'Edificio'], categorias: ['Categorías', 'bi-tags', 'Prefijo del código'], lugares: ['Lugares de uso', 'bi-geo-alt', 'Edificio'] };
     let tipo = tabs[params.tab] ? params.tab : 'laboratorios'; let data = [];
-    root.innerHTML = `${pageHeader('Catálogos', 'Laboratorios, categorías de equipo y lugares de uso (aulas, laboratorios, edificios).')}
+    root.innerHTML = `${pageHeader('Catálogos', 'Laboratorios (con coordenadas), categorías de equipo con su prefijo de código y lugares de uso.')}
+      <section class="card mb-3 border border-success-subtle"><div class="card-body"><div class="row g-2 align-items-center">
+        <div class="col-lg-5"><div class="d-flex gap-2 align-items-start"><i class="bi bi-pc-display-horizontal fs-3 text-success"></i><div><div class="fw-semibold">Estación de préstamos</div><div class="small text-muted">Laboratorio donde está esta computadora. Sus coordenadas se guardan en cada préstamo y devolución en lugar del GPS.</div></div></div></div>
+        <div class="col-lg-4"><label class="visually-hidden" for="cEst">Laboratorio de la estación</label><select id="cEst" class="form-select"></select></div>
+        <div class="col-lg-3 d-grid"><button class="btn btn-success" id="cEstSave"><i class="bi bi-save me-1"></i>Guardar estación</button></div>
+        <div class="col-12 small" id="cEstInfo"></div>
+      </div></div></section>
       <ul class="nav nav-pills mb-3 gap-1" id="cTabs">${Object.entries(tabs).map(([k, t]) => `<li class="nav-item"><button type="button" class="nav-link ${k === tipo ? 'active' : ''}" data-tab="${k}"><i class="bi ${t[1]} me-1"></i>${t[0]}</button></li>`).join('')}</ul>
       <section class="card"><div class="card-header"><form class="row g-2 align-items-end" id="cForm" novalidate></form></div>
       <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead id="cHead"></thead><tbody id="cBody"></tbody></table></div></section>`;
     const campo2 = (val = '') => tipo === 'categorias'
       ? `<input name="prefijo" class="form-control text-uppercase" required minlength="2" maxlength="4" pattern="[A-Za-z]{2,4}" placeholder="Ej. PRY" value="${esc(val)}"><div class="invalid-feedback">De 2 a 4 letras.</div>`
       : `<input name="edificio" class="form-control" maxlength="60" placeholder="Ej. Edificio D" value="${esc(val)}">`;
-    const renderForm = () => { $('#cForm').innerHTML = `<div class="col-md-5"><label class="form-label small">Nombre *</label><input name="nombre" class="form-control" required minlength="2" maxlength="70" placeholder="Nuevo registro"><div class="invalid-feedback">Mínimo 2 caracteres.</div></div><div class="col-md-4"><label class="form-label small">${tabs[tipo][2]}${tipo === 'categorias' ? ' *' : ''}</label>${campo2()}</div><div class="col-md-3 d-grid"><button class="btn btn-success" type="submit"><i class="bi bi-plus-lg me-1"></i>Agregar</button></div>`; $('#cForm').classList.remove('was-validated'); };
-    const render = () => {
-      $('#cHead').innerHTML = `<tr><th>Nombre</th><th>${tabs[tipo][2]}</th><th class="text-center">${tipo === 'lugares' ? 'Préstamos' : 'Equipos'}</th><th>Estado</th><th></th></tr>`;
-      $('#cBody').innerHTML = data.length ? data.map(x => `<tr class="${x.activo ? '' : 'opacity-50'}"><td class="fw-semibold">${esc(x.nombre)}</td><td>${tipo === 'categorias' ? `<span class="font-monospace">${esc(x.prefijo)}</span>` : esc(x.edificio || '—')}</td><td class="text-center">${esc(x.uso)}</td><td>${x.activo ? '<span class="badge text-bg-success">Activo</span>' : '<span class="badge text-bg-secondary">Baja</span>'}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-secondary" data-act="edit" data-id="${x.id}" title="Editar"><i class="bi bi-pencil"></i></button> ${x.activo ? `<button class="btn btn-sm btn-outline-danger" data-act="baja" data-id="${x.id}" title="Dar de baja"><i class="bi bi-archive"></i></button>` : `<button class="btn btn-sm btn-outline-success" data-act="alta" data-id="${x.id}" title="Reactivar"><i class="bi bi-arrow-counterclockwise"></i></button>`}</td></tr>`).join('') : emptyRow(5, 'Sin registros.');
+    const coords = (x = {}) => `<div class="col-6 col-md-${tipo === 'laboratorios' ? 2 : 0}"><label class="form-label small">Latitud</label><input name="lat" type="number" step="0.000001" min="-90" max="90" class="form-control" placeholder="19.714903" value="${esc(x.lat ?? '')}"><div class="invalid-feedback">-90 a 90</div></div><div class="col-6 col-md-2"><label class="form-label small">Longitud</label><input name="lng" type="number" step="0.000001" min="-180" max="180" class="form-control" placeholder="-98.973102" value="${esc(x.lng ?? '')}"><div class="invalid-feedback">-180 a 180</div></div>`;
+    const renderForm = () => {
+      const lab = tipo === 'laboratorios';
+      $('#cForm').innerHTML = `<div class="col-md-${lab ? 3 : 5}"><label class="form-label small">Nombre *</label><input name="nombre" class="form-control" required minlength="2" maxlength="70" placeholder="Nuevo registro"><div class="invalid-feedback">Mínimo 2 caracteres.</div></div><div class="col-md-${lab ? 3 : 4}"><label class="form-label small">${tabs[tipo][2]}${tipo === 'categorias' ? ' *' : ''}</label>${campo2()}</div>${lab ? coords() : ''}<div class="col-md-${lab ? 2 : 3} d-grid"><button class="btn btn-success" type="submit"><i class="bi bi-plus-lg me-1"></i>Agregar</button></div>`;
+      $('#cForm').classList.remove('was-validated');
     };
-    const load = async () => { $('#cBody').innerHTML = `<tr><td colspan="5">${spinner()}</td></tr>`; try { data = await Api.catalogos.list(tipo); render(); } catch (e) { $('#cBody').innerHTML = emptyRow(5, e.message, 'bi-x-octagon'); apiError(e, 'Catálogos'); } };
+    const render = () => {
+      const lab = tipo === 'laboratorios';
+      $('#cHead').innerHTML = `<tr><th>Nombre</th><th>${tabs[tipo][2]}</th>${lab ? '<th>Coordenadas</th>' : ''}<th class="text-center">${tipo === 'lugares' ? 'Préstamos' : 'Equipos'}</th><th>Estado</th><th></th></tr>`;
+      $('#cBody').innerHTML = data.length ? data.map(x => `<tr class="${x.activo ? '' : 'opacity-50'}"><td class="fw-semibold">${esc(x.nombre)}</td><td>${tipo === 'categorias' ? `<span class="font-monospace">${esc(x.prefijo)}-001</span>` : esc(x.edificio || '—')}</td>${lab ? `<td class="small font-monospace">${x.lat != null ? esc(Number(x.lat).toFixed(6)) + ', ' + esc(Number(x.lng).toFixed(6)) : '<span class="text-warning-emphasis">Sin coordenadas</span>'}</td>` : ''}<td class="text-center">${esc(x.uso)}</td><td>${x.activo ? '<span class="badge text-bg-success">Activo</span>' : '<span class="badge text-bg-secondary">Baja</span>'}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-secondary" data-act="edit" data-id="${x.id}" title="Editar"><i class="bi bi-pencil"></i></button> ${x.activo ? `<button class="btn btn-sm btn-outline-danger" data-act="baja" data-id="${x.id}" title="Dar de baja"><i class="bi bi-archive"></i></button>` : `<button class="btn btn-sm btn-outline-success" data-act="alta" data-id="${x.id}" title="Reactivar"><i class="bi bi-arrow-counterclockwise"></i></button>`}</td></tr>`).join('') : emptyRow(lab ? 6 : 5, 'Sin registros.');
+    };
+    const load = async () => { $('#cBody').innerHTML = `<tr><td colspan="6">${spinner()}</td></tr>`; try { data = await Api.catalogos.list(tipo); render(); } catch (e) { $('#cBody').innerHTML = emptyRow(6, e.message, 'bi-x-octagon'); apiError(e, 'Catálogos'); } };
+    const loadEst = async () => {
+      try {
+        const [labs, est] = await Promise.all([Api.catalogos.list('laboratorios', { activo: 1 }), Api.config.estacion()]);
+        $('#cEst').innerHTML = labs.map(l => `<option value="${l.id}" ${est.laboratorio && est.laboratorio.id === l.id ? 'selected' : ''} ${l.lat == null ? 'disabled' : ''}>${esc(l.nombre)}${l.lat == null ? ' (sin coordenadas)' : ''}</option>`).join('');
+        $('#cEstInfo').innerHTML = est.laboratorio ? `<span class="text-success"><i class="bi bi-check-circle me-1"></i>Estación actual: <strong>${esc(est.laboratorio.nombre)}</strong> · <span class="font-monospace">${esc(Number(est.laboratorio.lat).toFixed(6))}, ${esc(Number(est.laboratorio.lng).toFixed(6))}</span></span>` : '<span class="text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1"></i>Sin estación: los movimientos usarán una ubicación de referencia.</span>';
+      } catch (e) { apiError(e, 'Estación'); }
+    };
+    $('#cEstSave').onclick = async ev => { const b = ev.currentTarget; btnBusy(b, true, 'Guardando…'); try { const r = await Api.config.setEstacion(Number($('#cEst').value)); toast(`Estación asignada a ${r.laboratorio.nombre}.`, 'success', 'Estación'); loadEst(); } catch (e) { apiError(e, 'Estación'); } finally { btnBusy(b, false); } };
     $('#cTabs').addEventListener('click', ev => { const b = ev.target.closest('[data-tab]'); if (!b) return; tipo = b.dataset.tab; $$('#cTabs .nav-link').forEach(x => x.classList.toggle('active', x === b)); renderForm(); load(); });
     $('#cForm').addEventListener('submit', async ev => {
       ev.preventDefault(); const fm = ev.currentTarget; if (!validar(fm)) return; const btn = fm.querySelector('button[type=submit]'); btnBusy(btn, true, '');
-      try { const r = await Api.catalogos.create(tipo, readForm(fm)); toast(`"${r.nombre}" agregado.`, 'success', 'Catálogos'); renderForm(); load(); }
+      try { const r = await Api.catalogos.create(tipo, readForm(fm)); toast(`"${r.nombre}" agregado.`, 'success', 'Catálogos'); renderForm(); load(); if (tipo === 'laboratorios') loadEst(); }
       catch (e) { apiError(e, 'Catálogos'); btnBusy(btn, false); }
     });
     $('#cBody').addEventListener('click', async ev => {
       const b = ev.target.closest('[data-act]'); if (!b) return; const x = data.find(i => i.id === Number(b.dataset.id)); if (!x) return;
       if (b.dataset.act === 'edit') {
-        const ref = openModal({ title: `<i class="bi bi-pencil me-2"></i>Editar · ${esc(tabs[tipo][0])}`, body: `<form id="ceForm" novalidate><div class="mb-2"><label class="form-label small">Nombre *</label><input name="nombre" class="form-control" required minlength="2" maxlength="70" value="${esc(x.nombre)}"><div class="invalid-feedback">Mínimo 2 caracteres.</div></div><div><label class="form-label small">${tabs[tipo][2]}</label>${campo2(tipo === 'categorias' ? x.prefijo : x.edificio)}</div></form>`, footer: '<button class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" type="submit" form="ceForm" id="ceSave"><i class="bi bi-save me-1"></i>Guardar</button>' });
+        const ref = openModal({ title: `<i class="bi bi-pencil me-2"></i>Editar · ${esc(tabs[tipo][0])}`, body: `<form id="ceForm" novalidate><div class="row g-2"><div class="col-12"><label class="form-label small">Nombre *</label><input name="nombre" class="form-control" required minlength="2" maxlength="70" value="${esc(x.nombre)}"><div class="invalid-feedback">Mínimo 2 caracteres.</div></div><div class="col-12"><label class="form-label small">${tabs[tipo][2]}</label>${campo2(tipo === 'categorias' ? x.prefijo : x.edificio)}</div>${tipo === 'laboratorios' ? coords(x).replace('col-md-2', 'col-md-6').replace('col-md-2', 'col-md-6') + '<div class="col-12 form-text">Tip: en Google Maps, clic derecho sobre el edificio para copiar las coordenadas.</div>' : ''}</div></form>`, footer: '<button class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-success" type="submit" form="ceForm" id="ceSave"><i class="bi bi-save me-1"></i>Guardar</button>' });
         const fm = $('#ceForm', ref.el);
-        fm.addEventListener('submit', async e2 => { e2.preventDefault(); if (!validar(fm)) return; const bb = $('#ceSave', ref.el); btnBusy(bb, true, 'Guardando…'); try { await Api.catalogos.update(tipo, x.id, readForm(fm)); toast('Registro actualizado.', 'success', 'Catálogos'); ref.close(); load(); } catch (e) { apiError(e, 'Catálogos'); btnBusy(bb, false); } });
+        fm.addEventListener('submit', async e2 => { e2.preventDefault(); if (!validar(fm)) return; const bb = $('#ceSave', ref.el); btnBusy(bb, true, 'Guardando…'); try { await Api.catalogos.update(tipo, x.id, readForm(fm)); toast('Registro actualizado.', 'success', 'Catálogos'); ref.close(); load(); if (tipo === 'laboratorios') loadEst(); } catch (e) { apiError(e, 'Catálogos'); btnBusy(bb, false); } });
       }
       if (b.dataset.act === 'baja' && await confirmDialog({ title: `¿Dar de baja "${x.nombre}"?`, message: 'Dejará de aparecer en las listas de selección. El historial se conserva.', confirmText: 'Dar de baja', icon: 'bi-archive' })) {
         try { await Api.catalogos.remove(tipo, x.id); toast(`"${x.nombre}" dado de baja.`, 'success', 'Catálogos'); load(); } catch (e) { apiError(e, 'Catálogos'); }
       }
       if (b.dataset.act === 'alta') { try { await Api.catalogos.update(tipo, x.id, { activo: true }); toast(`"${x.nombre}" reactivado.`, 'success', 'Catálogos'); load(); } catch (e) { apiError(e, 'Catálogos'); } }
     });
-    renderForm(); await load();
+    renderForm(); await Promise.all([load(), loadEst()]);
   },
 
   /* ------------------------------ 08 RESPALDO Y RESTAURACIÓN ------------------------------ */
@@ -2556,10 +2750,11 @@ const Views = {
     const ok = v => v ? '<span class="badge text-bg-success">Disponible</span>' : '<span class="badge text-bg-secondary">No disponible</span>';
     let ls = false; try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); ls = true; } catch (e) { }
     const dispositivo = [
-      ['Cámara', 'MediaDevices.getUserMedia + &lt;input capture&gt;', 'image_picker', '04 Préstamo, 05 Devolución', ok(!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia))],
-      ['Lectura de QR', 'html5-qrcode (CDN)', 'mobile_scanner', '04, 05, 06 Tablero, 02 Inventario', ok(!!window.Html5Qrcode)],
-      ['Generación de QR', 'qrcodejs (CDN)', 'qr_flutter', '02 Inventario (etiquetas), comprobantes', ok(!!window.QRCode)],
-      ['GPS', 'Geolocation API', 'geolocator', '04 Préstamo, 05 Devolución', ok('geolocation' in navigator)],
+      ['Cámara web (foto)', 'MediaDevices.getUserMedia + &lt;input type=file&gt;', 'image_picker', '04 Préstamo, 05 Devolución', ok(!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia))],
+      ['Identificar equipo', 'Autocompletado (GET /equipos/buscar) + selector visual + atajo Ctrl+K', 'mobile_scanner (QR)', '04, 05, 06 Tablero, 02 Inventario', ok(true)],
+      ['Lector de código de barras USB', 'Teclado HID: escribe el código + Enter en el buscador (sin librería)', 'mobile_scanner (QR)', '04 Préstamo, 05 Devolución (opcional)', '<span class="badge text-bg-info">Plug and play</span>'],
+      ['Código de barras', 'JsBarcode CODE128 (CDN)', 'qr_flutter', '02 Inventario (etiquetas), comprobantes (folio)', ok(BarcodeService.ok())],
+      ['Ubicación', 'Coordenadas fijas de la estación (GET /config/estacion) + Geolocation API opcional', 'geolocator', '04 Préstamo, 05 Devolución', ok(true)],
       ['Avisos locales', 'Notifications API + toasts', 'flutter_local_notifications', '06 Alertas de vencimiento', NotifyService.soportado() ? `<span class="badge text-bg-info">${esc(Notification.permission)}</span>` : ok(false)],
       ['PDF', 'jsPDF + AutoTable (CDN) / window.print', 'pdf · printing', 'Comprobantes, etiquetas, 07 Reportes', ok(PdfService.ok())],
       ['Gráficas', 'Chart.js (CDN)', 'fl_chart', '06 Tablero, 07 Reportes', ok(!!window.Chart)],
@@ -2569,12 +2764,12 @@ const Views = {
       ['Contexto seguro', 'window.isSecureContext', '—', 'Cámara y GPS lo requieren', ok(window.isSecureContext)]
     ];
     const ejLogin = { request: { usuario_id: 2, pin: '2580' }, response: { token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInJvbCI6ImxhYm9yYXRvcmlzdGEi…', token_type: 'Bearer', expira: '2026-11-29T22:10:00.000Z', usuario: { id: 2, nombre: 'Ana Karen López Martínez', rol: 'laboratorista', activo: true } } };
-    const ejPrest = { request: { equipo_id: 1, solicitante_id: 1, foto_salida: 'data:image/jpeg;base64,/9j/4AAQSkZJRg…', lat: 19.714932, lng: -98.973115, precision: 12, ubicacion_simulada: false, lugar_uso_id: 1, fecha_limite: '2026-11-29T18:00:00.000Z', observaciones_salida: 'Incluye cable HDMI' }, response: { id: 39, folio: 'PL-2026-000139', estatus: 'activo', equipo: { codigo_qr: 'PRY-014', estado: 'prestado' }, solicitante: { clave: '2423IDS001', nombre: 'María Fernanda Torres Ruiz' }, foto_salida_ruta: 'fotos/PL-2026-000139_salida.jpg', usuario_salida: 'Ana Karen López Martínez' } };
+    const ejPrest = { request: { equipo_id: 1, solicitante_id: 1, foto_salida: 'data:image/jpeg;base64,/9j/4AAQSkZJRg…', lat: 19.714903, lng: -98.973102, precision: null, ubicacion_origen: 'estacion', lugar_uso_id: 1, fecha_limite: '2026-11-29T18:00:00.000Z', observaciones_salida: 'Incluye cable HDMI' }, response: { id: 39, folio: 'PL-2026-000139', estatus: 'activo', equipo: { codigo_qr: 'PRY-014', estado: 'prestado' }, solicitante: { clave: '2423IDS001', nombre: 'María Fernanda Torres Ruiz' }, foto_salida_ruta: 'fotos/PL-2026-000139_salida.jpg', usuario_salida: 'Ana Karen López Martínez' } };
     const ejErr = { error: true, status: 409, message: 'El equipo PRY-016 está en estado "Mantenimiento" y no se puede prestar.', details: null };
     const logHTML = l => `<details class="log-item ${l.status >= 200 && l.status < 300 ? 'ok' : 'err'}"><summary class="d-flex flex-wrap gap-2 align-items-center"><span class="method m-${esc(l.method)}">${esc(l.method)}</span><code class="path">${esc(l.path)}</code><span class="badge ${l.status >= 200 && l.status < 300 ? 'text-bg-success' : 'text-bg-danger'} ms-auto">${esc(l.status || 'ERR')}</span><span class="text-muted">${esc(l.ms)} ms · ${esc(l.time.toLocaleTimeString('es-MX'))}</span></summary><div class="row g-2 mt-1"><div class="col-md-6"><div class="small fw-semibold">Petición</div><pre class="json">${esc(l.req || '(sin cuerpo)')}</pre></div><div class="col-md-6"><div class="small fw-semibold">Respuesta JSON</div><pre class="json">${esc(l.res || '(vacía)')}</pre></div></div></details>`;
     root.innerHTML = `${pageHeader('Webservices y APIs', 'Cómo consume datos cada módulo: capa ApiService (fetch + async/await) → API REST /api/v1 → reglas de negocio → almacenamiento.')}
       <section class="card mb-3"><div class="card-body">
-        ${alertBox('info', `<strong>Nota de la fuente de verdad:</strong> el documento indica que la app móvil es 100 % local (sección 13: sin web services propios ni de terceros). Esta versión web implementa la <strong>API REST propia sobre HTTPS con autenticación por tokens</strong> que el documento propone para cuando el proyecto crezca, simulada dentro del navegador. Cambia <code>CONFIG.USE_MOCK = false</code> y <code>CONFIG.BASE_URL</code> para apuntar a un servidor real sin modificar las vistas.`)}
+        ${alertBox('info', `<strong>Nota de la fuente de verdad:</strong> el documento indica que la app móvil es 100 % local (sección 13: sin web services propios ni de terceros). Esta versión web implementa la <strong>API REST propia sobre HTTPS con autenticación por tokens</strong> que el documento propone para cuando el proyecto crezca, simulada dentro del navegador. Cambia <code>CONFIG.USE_MOCK = false</code> y <code>CONFIG.BASE_URL</code> para apuntar a un servidor real sin modificar las vistas.<br><strong>Adaptación a computadora de escritorio:</strong> el escaneo QR se reemplazó por el código del equipo con autocompletado, selector visual y lector USB opcional; el GPS se reemplazó por las coordenadas fijas de la estación (el GPS del navegador queda como opción). El campo <code>codigo_qr</code> conserva su nombre para coincidir con el modelo SQLite de la app móvil.`)}
         <h3 class="h6 fw-bold mt-3">Flujo de datos (JSON)</h3>
         <div class="flow mt-2">
           <div class="node"><i class="bi bi-window"></i><strong>Vista SPA</strong><br>Formulario validado</div><div class="arrow"><i class="bi bi-arrow-right"></i></div>
@@ -2598,7 +2793,7 @@ const Views = {
         <div class="col-xl-5"><section class="card h-100"><div class="card-header"><i class="bi bi-terminal me-2"></i>Probador de endpoints</div><div class="card-body">
           <form id="tForm" novalidate><div class="input-group mb-2"><select id="tMet" class="form-select" style="max-width:110px" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select><input id="tPath" class="form-control font-monospace" required pattern="/.*" value="/equipos?estado=disponible" aria-label="Ruta"></div>
           <label class="form-label small" for="tBody">Cuerpo JSON (POST/PUT)</label><textarea id="tBody" class="form-control font-monospace small" rows="4" placeholder='{"clave":"2423IDS099","nombre":"Alumno de prueba","tipo":"alumno"}'></textarea>
-          <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-primary" type="submit" id="tSend"><i class="bi bi-send me-1"></i>Enviar</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/dashboard/resumen">Resumen</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/prestamos/alertas">Alertas</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/equipos/qr/PRY-016">QR PRY-016</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/usuarios">Usuarios (403 si no eres admin)</button></div></form>
+          <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-primary" type="submit" id="tSend"><i class="bi bi-send me-1"></i>Enviar</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/dashboard/resumen">Resumen</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/prestamos/alertas">Alertas</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/equipos/buscar?q=epson&estado=disponible">Buscar "epson"</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/equipos/codigo/PRY-016">Código PRY-016</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/config/estacion">Estación</button><button type="button" class="btn btn-sm btn-outline-secondary" data-ex="GET|/usuarios">Usuarios (403 si no eres admin)</button></div></form>
           <div id="tOut" class="mt-3"></div></div></section></div>
         <div class="col-xl-7"><section class="card h-100"><div class="card-header d-flex justify-content-between align-items-center"><span><i class="bi bi-activity me-2"></i>Consola de peticiones en vivo</span><button class="btn btn-sm btn-light border" id="lClear">Limpiar</button></div><div class="card-body" style="max-height:520px;overflow:auto"><div id="lList" class="d-flex flex-column gap-1">${ApiLog.items.slice(0, 40).map(logHTML).join('') || '<div class="text-muted small">Sin peticiones aún.</div>'}</div></div></section></div>
       </div>`;
@@ -2625,22 +2820,25 @@ App.start();
      RESUMEN DE LA ENTREGA · PrestaLab Web (index.html único)
      ---------------------------------------------------------------------------------------------
      FRAMEWORK: Bootstrap 5.3.3 + Bootstrap Icons 1.11.3 por CDN (fuente Inter). Librerías por CDN:
-     Chart.js 4.4.1, qrcodejs 1.0.0, html5-qrcode 2.3.8, jsPDF 2.5.1 + jspdf-autotable 3.8.2.
+     Chart.js 4.4.1, JsBarcode 3.11.6, jsPDF 2.5.1 + jspdf-autotable 3.8.2.
+     SIN QR: equipos identificados por código con autocompletado, selector visual y lector USB opcional.
 
      VISTAS PROGRAMADAS (SPA con rutas hash #/…, permisos por rol de la sección 2.2):
        01 Acceso y seguridad ... Selección de usuario + PIN (teclado numérico), bloqueo por 5 intentos,
                                  bloqueo por inactividad (5 min), cambio rápido de usuario, sesión única.
-       06 Tablero .............. #/tablero  contadores, vencidos en rojo, activos, gráficas, escáner rápido.
-       04 Préstamo ............. #/prestamo  QR → solicitante (alta en línea) → foto → GPS + lugar →
-                                 hora límite → guardar → comprobante (imprimir / PDF con QR del folio).
-       05 Devolución ........... #/devolucion  QR → préstamo activo → foto de llegada junto a la de salida
+       06 Tablero .............. #/tablero  contadores, vencidos en rojo, activos, gráficas, búsqueda rápida (Ctrl+K).
+       04 Préstamo ............. #/prestamo  identificar equipo (autocompletado / selector visual / lector USB) →
+                                 solicitante (alta en línea) → foto → ubicación de la estación + lugar →
+                                 hora límite → guardar → comprobante (imprimir / PDF con código de barras del folio).
+       05 Devolución ........... #/devolucion  identificar equipo → préstamo activo → foto de llegada junto a la de salida
                                  → bueno / con daño → Devuelto o Devuelto tarde; equipo a Disponible o Mantenimiento.
        06 Préstamos/historial .. #/prestamos  filtros por estatus, búsqueda, detalle con evidencia, CSV.
-       02 Inventario ........... #/equipos  alta/edición/baja lógica, mantenimiento, historial, etiqueta QR.
+       02 Inventario ........... #/equipos  alta/edición/baja lógica, mantenimiento, historial, etiqueta con código de barras.
        03 Solicitantes ......... #/solicitantes  alumnos (matrícula) y docentes (no. empleado), CRUD.
        07 Reportes ............. #/reportes  uso por semana, más solicitados, incidencias, tardías, PDF.
        08 Usuarios y roles ..... #/usuarios  CRUD, restablecer PIN (hash SHA-256 + sal), baja lógica.
-       08 Catálogos ............ #/catalogos  laboratorios, categorías (prefijo QR) y lugares de uso.
+       08 Catálogos ............ #/catalogos  estación de la PC, laboratorios con coordenadas,
+                                 categorías (prefijo del código) y lugares de uso.
        08 Respaldo ............. #/respaldo  exportar .json con fotos, restaurar con PIN de Administrador.
        08 Bitácora ............. #/bitacora  auditoría completa con filtros y CSV.
        Técnico ................. #/api  catálogo de endpoints, APIs del dispositivo, ejemplos JSON,
@@ -2654,7 +2852,8 @@ App.start();
                                       control de roles, reglas de negocio (Rules) y bitácora.
        Sección 7  ApiService / Api .. capa de servicios con fetch + async/await (GET, POST, PUT, DELETE);
                                       mockFetch() devuelve objetos Response reales; ApiLog registra cada llamada.
-       Sección 8  CameraService, QRService, GeoService, NotifyService, PdfService, Charts:
+       Sección 8  CameraService, BarcodeService, equipoAutocomplete, EquipoPicker, GeoService,
+                                      ubicacionWidget, NotifyService, PdfService, Charts:
                                       APIs del navegador y librerías equivalentes a los paquetes Flutter.
        Secciones 9 a 12              componentes de interfaz (toasts, modales, sanitización esc()) y vistas.
      ============================================================================================= -->
